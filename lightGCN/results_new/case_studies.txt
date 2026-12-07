@@ -1,0 +1,21 @@
+questions where final ranks the answer top-3 but ItemKNN ranks it 40+: 971
+
+### WIN (recent trend)  (question 2528, user 4914981)
+answer: Deep Rock Galactic (released 2020-05-13) | rank: final 2, ItemKNN 48
+history: 21 recommended / 0 not; last liked: ['Paw Paw Paw', 'Bloons TD 6', 'Bejeweled® 3', 'Crab Game', 'Tales from the Borderlands']; last not-recommended: []
+answer features: reviews last 30d 3051 (rank 1/100), all-time 70131, trend30/365 1.48, ItemKNN top20 0.000, LightGCN(disliked-neg) rank 1, seq_last5 378
+final top-5: ['Aimlabs', 'Deep Rock Galactic *', 'Titanfall® 2', 'ABZU', 'The Elder Scrolls V: Skyrim Special Edition']
+
+### WIN (personal similarity, not a trending game)  (question 7666, user 11324439)
+answer: Syberia: The World Before (released 2022-03-18) | rank: final 1, ItemKNN 100
+history: 13 recommended / 1 not; last liked: ['Black Book', 'Psychonauts 2', 'Mafia: Definitive Edition', 'The Evil Within 2', "Teenage Mutant Ninja Turtles: Shredder's Revenge"]; last not-recommended: ['Kentucky Route Zero: PC Edition']
+answer features: reviews last 30d 35 (rank 42/100), all-time 387, trend30/365 1.05, ItemKNN top20 0.000, LightGCN(disliked-neg) rank 7, seq_last5 4
+final top-5: ['Syberia: The World Before *', 'Resident Evil 3', 'Sherlock Holmes Chapter One', 'Before Your Eyes', 'ENSLAVED™: Odyssey to the West™ Premium Edition']
+
+### FAILURE  (question 8189, user 11862868)
+answer: One Day : The Sun Disappeared (released 2016-08-25) | rank: final 98, ItemKNN 24
+history: 18 recommended / 3 not; last liked: ['ALTF4', 'Last Light', 'Supraland', 'Untitled Goose Game', 'Tide Up']; last not-recommended: ['egg is broken. heart is too.', 'Mainly at Rest', 'Dead Space™ 3']
+answer features: reviews last 30d 0 (rank 93/100), all-time 18, trend30/365 0.00, ItemKNN top20 0.000, LightGCN(disliked-neg) rank 37, seq_last5 0
+final top-5: ['INMOST', 'Iconoclasts', 'Poppy Playtime', 'Blasphemous', 'The one who pulls out the sword will be crowned king']
+
+final rank of answer: median 4; ItemKNN median 13; final better 68.0% / worse 21.0% of questions

@@ -1,0 +1,475 @@
+\documentclass[11pt]{article}
+
+\newif\ifanonymous
+\anonymousfalse  % 正式版
+%\anonymoustrue  % 匿名版
+
+\ifanonymous
+    \usepackage[review]{acl}
+\else
+    \usepackage[preprint]{acl}
+\fi
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% Chinese support (XeLaTeX)
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{xurl}
+% \usepackage[hidelinks]{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% fontspec resets the Latin font to Latin Modern; restore the template's Times (clone).
+\setmainfont{TeX Gyre Termes}
+\setCJKmainfont{Noto Serif CJK TC}
+\setlength{\emergencystretch}{1.5em}  % avoid lines sticking into the margin
+
+
+\newcommand{\githubrepo}{https://github.com/076lin/2026-NYCU-Data-Mining-G06-HW3}
+
+% Red markers for values that are still missing. Search "\todo" and "\tbd"
+% before submitting; none may remain.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\tbd}{\textcolor{red}{??}}
+\newcommand{\std}[1]{{\scriptsize$\pm$#1}}
+
+\title{
+    Breaking the Popularity Curse: \\
+    Uncovering Your Hidden Gems on Steam
+    \vspace{0.3em}
+    {\footnotesize
+    \url{\githubrepo}}\\
+    \vspace{0.2em}
+    \small{Team 6}
+}
+
+
+\author{
+  林程亮 \\ \small 112550125
+  \And
+  林庠安 \\ \small 315551119
+  \And
+  林景玄 \\ \small 315551127
+  \And
+  郭佳翰 \\ \small 315551137
+  \AND
+  林李奕 \\ \small 315553025
+  \And
+  王裕昕 \\ \small 315554006
+  \And
+  顏丞硯 \\ \small 315554021
+  \And
+  林群佑 \\ \small 315554038
+}
+
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Steam lists tens of thousands of games, yet store charts surface only a few blockbusters.
+We build a personalized next-game recommender for players with at least ten positive reviews and ask whether item attributes (Steam tags and genres) improve on interaction records alone, especially for new games without reviews.
+On a time-split benchmark from 41M Steam reviews, all methods rank the same 100 candidates per question.
+Our logistic ranker combines interaction, recency, tag-similarity and genre features.
+On warm questions it beats recent popularity by +0.181 NDCG@10 and is the best method when the answer is a niche game (0.410 vs.\ 0.270 for the strongest interaction-only ranker), while tags add only +0.004 in a controlled comparison.
+On cold-start questions tags matter: our ranker reaches 0.671 NDCG@10, +0.157 over the same model without tags and +0.159 over ranking by release date.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+%=====================================================================
+
+In 2025 the global games market passed US\$200 billion for the first time, with PC posting its strongest growth on record (+12\%) \citep{newzoo2026market,palumbo2026newzoo}; Steam alone earned an estimated US\$17.7 billion and peaked at 41.67 million concurrent users \citep{goswami2026steam,carcasole2025steam}.
+With this many players and games, the key question for each player is which game to play \emph{next}, and the choice is costly: a game costs money and often tens of hours, so a poor pick wastes both.
+Yet store front pages, best-seller charts and friends' suggestions favour a few blockbusters and rarely surface new titles.
+Of the 19,112 games released on Steam in 2025, 48.8\% had fewer than ten reviews and only 6.2\% had more than 500 \citep{schlotmann2025steam,wnhub2025steam}.
+Demand and supply exist but fail to meet, and the gap is widest at the \emph{cold start}: new games without interaction records are where classic recommenders do worst \citep{schein2002coldstart} and where the potential value is highest.
+
+We therefore build a \textbf{personalized game recommender} for Steam players with an established review history (at least ten positive reviews), supporting the decision of which game to buy or play next.
+A good recommendation is a game the player plays and then reviews positively; beyond popular titles, it should also include suitable new games that have few or no reviews yet.
+
+\paragraph{Research question.}
+\emph{Under identical test questions, does using item attributes (Steam tags and genres) make recommendations more accurate than interaction records alone, and does the effect differ for new games with no reviews (cold start)?}
+
+\paragraph{Contributions.}
+(1) A time-split Steam benchmark in which all methods rank the same warm and cold-start questions (\S\ref{sec:task});
+(2) tag completion for 841 of the 969 untagged, mostly most-reviewed games, and tag-similarity features available at recommendation time (\S\ref{sec:processing});
+(3) a controlled comparison: tags add +0.004 NDCG@10 on warm questions but +0.157 on cold-start questions, where our ranker is the best method (0.671; \S\ref{sec:results}--\S\ref{sec:analysis}).
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+%=====================================================================
+
+\paragraph{Collaborative filtering.}
+Item-based CF \citep{sarwar2001item}, BPR matrix factorization \citep{rendle2009bpr} and the graph model LightGCN \citep{he2020lightgcn} learn only from the user--item interaction matrix, so a game without history-period reviews gets no usable score.
+We use them as baselines and test this weakness directly on cold-start questions.
+
+\paragraph{Content, hybrid and learning-to-rank models.}
+Content-based methods match item attributes to a profile of liked items \citep{lops2011content} and are the standard answer to cold start \citep{schein2002coldstart}; LightFM \citep{kula2015lightfm} and KGAT \citep{wang2019kgat} use metadata embeddings and attribute graphs.
+We keep the content side simple (weighted tag vectors) and combine it with interaction features in a linear learning-to-rank model \citep{liu2009ltr}, compared against gradient-boosted rankers such as LightGBM \citep{ke2017lightgbm}.
+
+\paragraph{Steam and sampled evaluation.}
+Steam data has been used for bundle \citep{pathak2017bundle}, sequential \citep{kang2018sasrec} and purchase--play--review \citep{wan2018monotonic} recommendation, without isolating new games.
+Ranking one positive among 99 sampled negatives is common \citep{he2017ncf} but can change method rankings \citep{krichene2020sampled}, so all methods here rank identical candidates.
+
+%=====================================================================
+\section{Task Definition and Data}
+\label{sec:task}
+%=====================================================================
+
+\subsection{Task Definition}
+\label{sec:taskdef}
+A \emph{user} is a Steam player and an \emph{item} is a game; software and add-ons are excluded (\S\ref{sec:data}).
+An \emph{interaction} is a review with a \emph{recommended / not recommended} label and a date; Steam allows one review per user--game pair, so we recommend games the user has not played.
+A recommended game is a \textbf{positive}; a not-recommended review means ``played but disliked'' and is not a correct answer; an unreviewed game is unobserved, not negative.
+At recommendation time $t$, the \textbf{input} is the user's reviews before $t$ and information about the candidate games, and the \textbf{output} is the candidates ranked by how likely the user is to like them; the top 10 form the list.
+\textbf{Rule:} only information available before $t$ may be used, in the model and in data processing.
+
+\subsection{Data}
+\label{sec:data}
+
+\paragraph{Source.}
+We use the public Kaggle dataset \emph{Game Recommendations on Steam} \citep{kozyriev2023steam}: 41.15M reviews (2010-10 to 2022-12) by 14.3M users on 50,872 products, plus metadata for every product, including its user-defined tags (up to 20, in Steam's display order), from which the 12 Steam genres can be read.
+
+\paragraph{Cleaning.}
+(1) Reviews before 2014 are dropped: they are few and 93--97\% positive.
+(2) 839 software products (top-2 tags are software categories) and 4,102 add-ons (title contains DLC, Soundtrack, OST, Season Pass, Expansion, Upgrade or Pack) are dropped, leaving 45,970 games.
+(3) 21 duplicated (user, game) pairs keep the latest review.
+(4) 3,816 games have Early Access reviews before their official release date, so a game's \emph{first available date}, which decides whether it can be a candidate, is the earlier of its release date and first review.
+(5) Playtime is not used: the hours field is cumulative at crawl time, and 35.2\% of reviews written on a game's release day already show more than 24 hours.
+Table~\ref{tab:stats} summarizes the cleaned data.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \textbf{History} & \textbf{Valid} & \textbf{Test} & \textbf{All} \\
+ & 2014--2021 & 2022 H1 & 2022 H2 & \\
+\midrule
+Reviews & 30.75M & 4.33M & 5.16M & 40.24M \\
+Users & 10.91M & 2.76M & 3.31M & 13.63M \\
+Games & 31,401 & 26,265 & 28,527 & 36,979 \\
+Recommended & 85.9\% & 84.9\% & 84.7\% & 85.6\% \\
+Sparsity & 99.991\% & 99.994\% & 99.995\% & 99.992\% \\
+\bottomrule
+\end{tabular}
+\caption{Statistics of the cleaned data by period. ``Games'' counts games with at least one review in the period (the catalogue has 45,970 games).}
+\label{tab:stats}
+\end{table}
+
+\paragraph{Characteristics.}
+\emph{Long tail:} the top 1\% of games receive 55.5\% of all reviews and the top 5\% receive 84.0\%, while 20,235 games (54.7\%) have fewer than 50 reviews (Figure~\ref{fig:longtail}).
+\emph{Sparse users:} the median user has a single review and only 658,316 users have ten or more.
+\emph{Positive bias:} 85.6\% of reviews are positive, so the 14\% explicit negatives are informative.
+\emph{Cold start is common:} in a pilot on 20,000 test users, 36.8\% of the first recommended games in the test period had no history-period review.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{03_long_tail.png}
+\caption{Cumulative share of reviews (\%) versus the share of games (\%), most-reviewed first. The top 1\% of games receive 56\% of the reviews.}
+\label{fig:longtail}
+\end{figure}
+
+\subsection{Data Split and Test Questions}
+\label{sec:questions}
+Reviews are split by date into a \emph{history} (2014--2021), a \emph{validation} (2022 H1) and a \emph{test} (2022 H2) period; validation questions see the history and test questions see history plus validation, so the past predicts the future as in deployment.
+Each question is one user (sampled with seed 2026) with at least ten positive reviews in the visible history and one in the target period.
+The \textbf{answer} is the user's \emph{first} recommended game in the target period, and $t$ is its date.
+It is mixed with \textbf{99 candidates} that the user never reviewed, were available before $t$, and are drawn with probability $\propto\sqrt{n_i+1}$ ($n_i$: reviews in the visible history); every method ranks the same 100 candidates.
+In a pilot, a popularity ranking reached HR@10 = 0.821 with uniform candidates (trivially easy) and 0.059 with popularity-proportional ones; $\sqrt{\cdot}$ sampling (0.291) keeps popularity useful but not dominant.
+
+In \textbf{warm} questions, our main setting, the answer and all candidates have at least 10 history-period reviews.
+In \textbf{cold-start} questions they all have \emph{zero} (so the sampling is uniform), and only information about the game itself can separate them.
+Games with 1--9 history reviews are in neither set (Table~\ref{tab:questions}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Set} & \textbf{\#Q} & \textbf{\#Ans.} & \textbf{Hist.\ pos.} & \multicolumn{2}{c}{\textbf{HR@10}} \\
+ & & \textbf{games} & \textbf{(median)} & Random & MostPop \\
+\midrule
+Valid warm & 10,000 & 2,788 & 16 & 0.104 & 0.270 \\
+Valid cold & 5,000 & 612 & 17 & 0.100 & 0.101 \\
+Test warm & 10,000 & 2,770 & 16 & 0.098 & 0.286 \\
+Test cold & 5,000 & 637 & 17 & 0.099 & 0.099 \\
+\bottomrule
+\end{tabular}
+\caption{Question sets. \#Ans.\ games: distinct answer games; Hist.\ pos.: positive reviews per user in the visible history. Each question has 1 answer + 99 candidates.}
+\label{tab:questions}
+\end{table}
+
+%=====================================================================
+\section{Data Processing}
+\label{sec:processing}
+%=====================================================================
+
+All counts, similarities and profiles are recomputed from the visible history of each question set: reviews before 2022-01-01 for validation and before 2022-07-01 for test.
+
+\subsection{Main Method: Tag Features}
+\label{sec:proc-main}
+
+\paragraph{Step 1: tag audit and completion.}
+Tags are the richest item attribute: 461 tags describing genre (\emph{RPG}), style (\emph{Pixel Graphics}) and features (\emph{Co-op}).
+969 catalogue games had no tags, and they were mostly the \emph{most popular} ones (e.g., Team Fortress~2, Cyberpunk~2077, Stray), with about half of all reviews; 51\% of warm and 55\% of cold-start test answers were therefore untagged, against about 1\% of cold-start candidates.
+We re-collected their tags from the public SteamSpy API: 841 games were recovered and 128 remain untagged, so only 0.2\% (warm) and 2.3\% (cold start) of test answers now lack tags.
+
+\paragraph{Step 2: weighted tag vectors.}
+Each game becomes a binary vector over the 461 tags with tag $t$ weighted by
+\begin{equation}
+  w_{t} = \sqrt{\log\left(1+\frac{N}{N_t}\right)},
+\end{equation}
+where $N=50{,}872$ is the number of products and $N_t$ the number carrying tag $t$: rare tags weigh more, and the square root damps very rare ones.
+Vectors are L2-normalized.
+Only tag identity is used; vote counts, ratings and review totals in the metadata are never used, since they cover the whole crawl.
+
+\paragraph{Step 3: user--candidate tag features.}
+For each user we take the 10 most recent liked and 10 most recent disliked games before the cutoff, compute the cosine between each of them and a candidate, and summarize it into 8 features: mean and maximum over liked games, mean over the 3 latest, a recency-decayed mean (weight $2^{-k/5}$ for the $k$-th latest), the latest one, mean and maximum over disliked games, and liked minus disliked.
+Genres are read from the tags as 12 indicators, plus the match between the user's genre mix and the candidate's genres.
+
+\paragraph{Processed example.}
+\emph{Entropy: Zero 2}, released 2022-08-20, is the answer to 115 test cold-start questions.
+Its 20 tags are weighted from \emph{Transhumanism} 0.306, \emph{Mod} 0.292 and \emph{Villain Protagonist} 0.288 down to \emph{Action} 0.132 and \emph{Singleplayer} 0.130, although \emph{Action} is listed second on its store page.
+Nobody had reviewed it before the test period, yet its vector can be compared with each user's liked games: our ranker places it at median rank 2 on its questions, against 4 for ranking by release date.
+
+\subsection{Baselines}
+\label{sec:proc-base}
+\textbf{Random} is the floor.
+\textbf{MostPop} and \textbf{RecentPop30} count reviews in the whole visible history and in its last 30 days, as store charts do.
+\textbf{ItemKNN} (item--item cosine on liked reviews) and \textbf{LightGCN} \citep{he2020lightgcn} (BPR, with other users' negative reviews as extra negatives, the best scheme on validation) are standard interaction-only CF.
+\textbf{HGB} (ItemKNN plus recent review counts) and \textbf{LightGBM} LambdaRank (56 features: popularity trends, ItemKNN, LightGCN scores, transitions, negative-review similarity, user activity) test whether a richer interaction-only ranker beats attributes.
+For cold start, \textbf{Newest} ranks by release date like a ``new releases'' shelf, \textbf{Tags only} by tag cosine, and \textbf{Newest+tags} by $-\log(1+\text{days since release})+16\cdot$tag cosine; LightGBM is retrained with release age, with and without tag cosine.
+The controlled tag comparisons are \textbf{ItemKNN+tags} (warm), which adds tag cosine to ItemKNN, and our ranker \emph{without tags} (cold start).
+All methods use the same reviews, positives and validation questions.
+
+%=====================================================================
+\section{Method}
+\label{sec:method}
+%=====================================================================
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=2pt, text width=#1},
+  >={Stealth[length=4pt]}]
+\node[box=2.0cm] (hist) at (0,0) {Visible history\\(reviews before cutoff)};
+\node[box=2.0cm] (meta) at (0,-0.95) {Metadata +\\completed tags};
+\node[box=2.3cm] (pre) at (2.75,-0.45) {Precomputed: popularity windows, item--item similarity, transitions, tag vectors};
+\node[box=1.9cm] (fit) at (5.55,-0.45) {Logistic weights $\mathbf{w}$, fit on validation questions};
+\draw[dashed, gray] (-1.1,-1.65) -- (6.6,-1.65);
+\node[anchor=south west, gray] at (-1.1,-1.65) {\textit{offline, once per period}};
+\node[anchor=north west, gray] at (-1.1,-1.65) {\textit{online, per request}};
+\node[box=2.0cm] (user) at (0,-2.75) {User's 10 latest liked / disliked games + 100 candidates};
+\node[box=2.3cm] (feat) at (2.75,-2.75) {Feature builder\\(50 warm / 58 cold)};
+\node[box=1.9cm] (score) at (5.55,-2.75) {Score $\mathbf{w}^\top\mathbf{z}$, sort, top 10};
+\draw[->] (hist) -- (pre);
+\draw[->] (meta) -- (pre);
+\draw[->] (pre) -- (fit);
+\draw[->] (pre) -- (feat);
+\draw[->] (user) -- (feat);
+\draw[->] (feat) -- (score);
+\draw[->] (fit) -- (score);
+\end{tikzpicture}}
+\caption{Pipeline. Tables and weights are built once per visible history; a recommendation only builds features for 100 candidates and takes a dot product.}
+\label{fig:pipeline}
+\end{figure}
+
+Figure~\ref{fig:pipeline} shows the pipeline.
+For user $u$ and candidate $c$, the feature builder joins interaction features from the precomputed tables with the tag features of \S\ref{sec:proc-main}:
+popularity (6: log review counts overall and over the last 7 to 365 days), review recency and trend (5), sentiment (5: smoothed like rates and counts), collaborative cosine to the user's liked and disliked games (7), transitions from the user's latest liked games (3), tags (6--8), genres (10--13), release age at the question date and platforms (3), and 4 user$\times$item terms.
+The warm model uses 50 features; the cold-start model uses all 58, of which 25 vary because cold-start candidates have no reviews.
+
+\paragraph{Model.}
+Standardized features $\mathbf{z}_{uc}$ are scored by $s_{uc}=\mathbf{w}^\top\mathbf{z}_{uc}+b$, trained as a binary classifier on the validation questions (answer $=1$, other candidates $=0$) with logistic loss and an L2 penalty $\lambda$ ($10^{-5}$ for warm; $10^{-3}$ for cold start, chosen from $\{10^{-5},\dots,10^{-2}\}$ on held-out validation questions).
+The ablation \emph{without tags} drops the tag and genre features.
+
+%=====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+%=====================================================================
+
+Learned rankers are trained and tuned on validation questions only (HGB on extra questions from 2021 H2), refit, and evaluated once on the test questions.
+Each method runs once with seed 2026, ties broken at random; differences in NDCG@10 are tested with a paired bootstrap over questions (1,000 resamples, 95\% interval).
+We report HR@10 (the answer is in the 10-game list), NDCG@10 (main metric; also rewards a higher position in the list) and MRR (over all 100 candidates).
+No method uses a language model.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+%=====================================================================
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Tags} & \textbf{HR@10} & \textbf{NDCG@10} & \textbf{MRR} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Warm (10,000 test questions)}} \\
+Random & & 0.098 & 0.045 & 0.051 \\
+MostPop & & 0.286 & 0.128 & 0.110 \\
+RecentPop30 & & 0.414 & 0.212 & 0.176 \\
+ItemKNN & & 0.478 & 0.264 & 0.221 \\
+ItemKNN+tags & \checkmark & 0.487 & 0.268 & 0.224 \\
+LightGCN & & 0.563 & 0.315 & 0.259 \\
+HGB (interactions) & & 0.656 & 0.408 & 0.348 \\
+LightGBM (interactions) & & \textbf{0.736} & \textbf{0.475} & \textbf{0.407} \\
+\textbf{Ours} & \checkmark & 0.632 & 0.393 & 0.337 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Cold start (5,000 test questions)}} \\
+Random & & 0.099 & 0.045 & 0.051 \\
+MostPop & & 0.099 & 0.045 & 0.051 \\
+Newest & & 0.796 & 0.512 & 0.434 \\
+Tags only & \checkmark & 0.565 & 0.340 & 0.288 \\
+Newest+tags & \checkmark & 0.878 & 0.666 & 0.605 \\
+LightGBM + age & & 0.771 & 0.519 & 0.454 \\
+LightGBM + age + tags & \checkmark & 0.819 & 0.594 & 0.534 \\
+Ours without tags & & 0.796 & 0.514 & 0.437 \\
+\textbf{Ours} & \checkmark & \textbf{0.892} & \textbf{0.671} & \textbf{0.607} \\
+\bottomrule
+\end{tabular}
+\caption{Test results. Best per setting in bold. Tags: uses Steam tags (and genres). ``Ours'' is the logistic ranker of \S\ref{sec:method}.}
+\label{tab:main}
+\end{table}
+
+\paragraph{Warm.}
+Table~\ref{tab:main} gives the test results.
+Our ranker beats the chart-like baselines by +0.264 [+0.257, +0.273] (MostPop) and +0.181 [+0.174, +0.189] (RecentPop30) NDCG@10 and is ahead of ItemKNN and LightGCN, but LightGBM leads it by +0.082 [+0.076, +0.088].
+Adding tags to ItemKNN gains only +0.004 [+0.003, +0.006].
+
+\paragraph{Cold start.}
+Our ranker is the best method: +0.159 [+0.150, +0.169] over Newest, +0.157 [+0.148, +0.166] over itself without tags (0.514, no better than Newest), and +0.077 [+0.069, +0.086] over LightGBM with age and tags.
+The simple Newest+tags formula is statistically tied with it (+0.005 [$-$0.002, +0.012]): the gain comes from combining release age with tag similarity, while tags alone (0.340) fall below Newest.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Answer's history reviews}} & \textbf{Age} \\
+\textbf{Method} & 10--99 & 100--999 & 1k--9.9k & 10k+ & $\le$90d \\
+ & (346) & (1,095) & (2,982) & (5,577) & (1,049) \\
+\midrule
+MostPop & 0.000 & 0.000 & 0.000 & 0.230 & 0.027 \\
+RecentPop30 & 0.000 & 0.002 & 0.087 & 0.332 & 0.356 \\
+LightGBM & 0.270 & \textbf{0.427} & \textbf{0.493} & \textbf{0.487} & 0.648 \\
+\textbf{Ours} & \textbf{0.410} & 0.268 & 0.340 & 0.444 & \textbf{0.680} \\
+\bottomrule
+\end{tabular}
+\caption{Warm test NDCG@10 by the answer's number of history reviews, and for answers released at most 90 days before the question (questions in brackets).}
+\label{tab:slices}
+\end{table}
+
+\paragraph{Where we win and where we lose.}
+When the warm answer is a niche game with 10--99 history reviews (Table~\ref{tab:slices}), popularity rankings score 0 and our ranker is the best method, +0.141 [+0.097, +0.186] over LightGBM; it also leads on answers released within 90 days (+0.032 [+0.013, +0.052]).
+LightGBM wins on the more popular answers, 96\% of the questions.
+In cold start, our ranker leads Newest both for answers released within 30 days of the question (0.770 vs.\ 0.617) and for older ones (0.356 vs.\ 0.060), where the tag gain is largest (+0.296).
+
+\paragraph{Why.}
+\textbf{R1}: tag similarity finds niche games that fit a player's taste when popularity gives no signal (case W1, \S\ref{sec:analysis}).
+\textbf{R2}: in cold start, release age narrows the list to new games but cannot order them; tags order them by taste and decide when the answer is not the newest game (C1).
+\textbf{R3}: an untagged game gets zero tag similarity; on the 117 cold-start questions with an untagged answer, our ranker scores 0.308 against 0.851 without tags (C2).
+\textbf{R4}: on popular warm answers, popularity trends matter more than tags: removing them from LightGBM costs $-$0.076 NDCG@10.
+
+%=====================================================================
+\section{Analysis}
+\label{sec:analysis}
+%=====================================================================
+
+\paragraph{Cost.}
+Our warm pipeline (features for 20,000 questions $\times$ 100 candidates, 5-fold validation, refit and test) runs in 359\,s and the cold-start one in 30.5\,s on CPU, and a request costs 100 dot products.
+The LightGBM pipeline takes about 4\,h on a GPU machine, 3\,h\,20\,min of it for LightGCN/MF training, which adds +0.020 NDCG@10.
+
+\paragraph{Explanations.}
+No method generates text explanations.
+Because our ranker is linear, a score is exactly the sum of the contributions $w_j z_{uc,j}$, so a reason such as ``similar tags to \emph{X}, which you liked'' (the largest tag contribution and its arg-max game) is faithful by construction.
+
+\paragraph{Cases.}
+\textbf{W1 (win).} \emph{Inside the Backrooms}, a co-op psychological horror game, had only 57 history reviews, so MostPop ranked it 86th and LightGBM 31st; the user had recently liked \emph{Crab Game} and \emph{Happy Game}, which share \emph{Psychological Horror}, \emph{Horror} and \emph{Multiplayer}, and our ranker placed it 2nd.
+\textbf{C1 (win, unlike Newest).} \emph{Marvel's Spider-Man Remastered} had been out for four months, so Newest ranked it 38th and our model without tags 37th; the user had recently liked \emph{Devil May Cry 5}, \emph{Bayonetta} and \emph{Forza Horizon 4}, which share tags such as \emph{Action} and \emph{Open World}, and the full model ranked it 1st.
+\textbf{C2 (loss).} \emph{CounterSide}, released six days before the question, was 3rd for Newest; it is one of the 128 untagged games, so its tag similarity is 0 and our ranker dropped it to 21st.
+
+\paragraph{Common pattern and first improvement.}
+Our ranker wins when a player's recent likes share clear tag themes with a game that popularity cannot surface, and loses on untagged games and on popular games whose momentum interaction-only rankers capture better.
+The first improvement is a missing-tag back-off: give untagged games the user's average tag similarity plus a ``tags missing'' indicator, so that missing tags carry no signal.
+
+%=====================================================================
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+%=====================================================================
+
+\paragraph{Answer.}
+Item attributes help mainly where interactions are missing.
+On warm questions tags add only +0.004 NDCG@10 to ItemKNN and the best method (LightGBM, 0.475) uses interactions only, although our tag-aware ranker is best on niche answers (0.410 vs.\ 0.270).
+On cold-start questions our ranker reaches 0.671, +0.157 over itself without tags and +0.159 over ranking by release date.
+
+\paragraph{Recommendation.}
+A store that wants players to find new games should rank new releases by tag similarity to each player's recent likes rather than by date alone: this raises NDCG@10 by about a third (0.512 to 0.671), and a simple linear formula is enough.
+
+\paragraph{Limitations.}
+(1) One retrospective dataset and one run per method: the intervals cover the choice of questions, not training randomness.
+(2) Scores are on 100 sampled candidates, so absolute values depend on the $\sqrt{\cdot}$ sampling \citep{krichene2020sampled}; we only compare methods on identical candidates.
+(3) Tags come from later snapshots (Kaggle 2023; SteamSpy 2026 for 841 games), because 2022 tag lists are not available.
+(4) Release dates are the store's final dates: 314 cold-start test answers were still in Early Access at question time and look newer than they were; without them our ranker still beats Newest by +0.189 [+0.179, +0.198].
+(5) The warm effect of tags is measured on ItemKNN only; tags were neither removed from our warm ranker nor added to LightGBM.
+(6) Playtime, a strong satisfaction signal, is unusable because it is recorded only at crawl time.
+(7) LightGCN was trained on a 310k-user subset to save time, and running times come from different machines.
+(8) The study covers players with at least ten positive reviews, excludes games with 1--9 history reviews, and the title-keyword filter may leave some add-ons in the catalogue.
+
+\paragraph{Next experiment.}
+Add our tag features and the missing-tag back-off to LightGBM, to test whether tags also improve the strongest interaction-only model on warm questions.
+
+
+ \ifanonymous
+    % Omit contributions during anonymous review.
+\else
+
+    \section*{Contributions of Each Member}
+    \todo{fill in each member's contribution}
+
+    \begin{itemize}
+    \setlength{\itemsep}{0em}
+    \setlength{\parsep}{0em}
+    \item \mbox{林程亮(112550125):}
+    \item \mbox{林庠安(315551119):}
+    \item \mbox{林景玄(315551127):}
+    \item \mbox{郭佳翰(315551137):}
+    \item \mbox{林李奕(315553025):}
+    \item \mbox{王裕昕(315554006):}
+    \item \mbox{顏丞硯(315554021):}
+    \item \mbox{林群佑(315554038):}
+    \end{itemize}
+
+ \fi
+
+ \noindent
+\textbf{AI usage:}
+Claude (Anthropic) was used to organize experiment outputs, compute slice metrics and paired bootstrap intervals from the saved per-question ranks, and edit the report text; all numbers were checked against the result files. \todo{add other members' AI use, or confirm this is complete}
+
+\clearpage
+% \bibliographystyle{acl_natbib}
+\bibliography{custom}
+\end{document}

@@ -1,0 +1,27 @@
+[project]
+name = "hw3-lightgcn"
+version = "0.1.0"
+description = "NYCU DM HW3 plan 3: LightGCN / MF with not-recommended reviews as training signal"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "lightgbm>=4.7.0",
+    "numpy",
+    "pandas",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.9.1",
+    "torch==2.14.1",   # pinned for reproducible rebuilds; Linux server gets the +cu130 build
+]
+
+[tool.uv]
+package = false
+
+# Mac: torch from PyPI (includes MPS). Linux server (e.g. GX10, ARM + NVIDIA GPU): torch from the official CUDA index.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cuda", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

@@ -1,0 +1,4 @@
+遊玩時數低於兩個小時
+training時recommended的比重可以降低
+遊玩時數和評分有較高的關聯度
+評分和is recommended高度相關

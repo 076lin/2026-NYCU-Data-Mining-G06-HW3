@@ -1,0 +1,97 @@
+{
+ "HR@10": 0.7333,
+ "NDCG@10": 0.481108123314741,
+ "MRR": 0.4165574611678697,
+ "n": 10000,
+ "n_features": 54,
+ "best_iters": [
+  166,
+  156,
+  235,
+  201,
+  204
+ ],
+ "dropped": [
+  "emb_lgcn_disliked"
+ ],
+ "importance_top15": [
+  [
+   "emb_lgcn_std",
+   0.2712
+  ],
+  [
+   "pop_trend365_all",
+   0.112
+  ],
+  [
+   "emb_lgcn_std_rank",
+   0.1054
+  ],
+  [
+   "pop_age_days",
+   0.0433
+  ],
+  [
+   "knn_decay_sum_rank",
+   0.0431
+  ],
+  [
+   "knn_top100_sum",
+   0.0346
+  ],
+  [
+   "pop_cnt_all",
+   0.03
+  ],
+  [
+   "pop_trend30_365",
+   0.0261
+  ],
+  [
+   "knnr_last10_sum",
+   0.0261
+  ],
+  [
+   "emb_lgcn_own",
+   0.0216
+  ],
+  [
+   "pop_days_since_last",
+   0.0208
+  ],
+  [
+   "pop_trend90_365",
+   0.019
+  ],
+  [
+   "seq_last5_norm",
+   0.0161
+  ],
+  [
+   "pop_cnt180",
+   0.0157
+  ],
+  [
+   "pop_cnt_all_rank",
+   0.0149
+  ]
+ ],
+ "params": {
+  "objective": "lambdarank",
+  "metric": "ndcg",
+  "ndcg_eval_at": [
+   10
+  ],
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_data_in_leaf": 100,
+  "feature_fraction": 0.8,
+  "bagging_fraction": 0.8,
+  "bagging_freq": 1,
+  "lambda_l2": 1.0,
+  "verbose": -1,
+  "seed": 2026,
+  "num_threads": 0
+ },
+ "seconds": 59
+}

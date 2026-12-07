@@ -1,0 +1,10 @@
+{
+  "tag_weight": 16.0,
+  "selection_metric": "NDCG@10",
+  "recency": "-log1p(max(answer_date - date_release, 0))",
+  "score": "recency + tag_weight * cosine",
+  "missing_tags": "Keep candidate in its recency-only position",
+  "tag_source": "game_tags.csv",
+  "tie_seed": 2026,
+  "validation_question_sha256": "b1d26a79b12de9b56604472ca754b5d70532b1e1b013ad77c4d233fa45ca6a63"
+}

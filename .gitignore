@@ -1,0 +1,31 @@
+# ---- data (download / regenerate; see README) ----
+eda/archive/
+eda/rec_npy/
+eda/processed/*.csv
+eda/processed/kaggle_only/
+eda/splits/*
+!eda/splits/baseline_results.csv
+!eda/splits/split_stats.json
+!eda/splits/*_questions.csv
+
+# ---- model intermediates ----
+lightGCN/.venv/
+lightGCN/data*/
+lightGCN/features*/
+lightGCN/logs/
+lightGCN/results/
+outputs/
+*.npz
+*.parquet
+
+# ---- local / internal files ----
+WORKLOG.md
+2026 NYCU Data Mining HW3.pptx.pdf
+task_definition_data/
+eda/report/main_backup_*.tex
+eda/report/main_before_trim_*.tex
+.DS_Store
+__MACOSX/
+.Rhistory
+__pycache__/
+.venv/

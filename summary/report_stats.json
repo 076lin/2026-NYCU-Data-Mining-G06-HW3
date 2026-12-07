@@ -1,0 +1,180 @@
+{
+ "train": {
+  "reviews": 30751932,
+  "users": 10909566,
+  "games": 31401,
+  "pct_recommended": 85.85,
+  "sparsity_pct": 99.991
+ },
+ "valid": {
+  "reviews": 4328940,
+  "users": 2758259,
+  "games": 26265,
+  "pct_recommended": 84.93,
+  "sparsity_pct": 99.994
+ },
+ "test": {
+  "reviews": 5158111,
+  "users": 3306087,
+  "games": 28527,
+  "pct_recommended": 84.67,
+  "sparsity_pct": 99.9945
+ },
+ "all": {
+  "reviews": 40238983,
+  "users": 13628925,
+  "games": 36979,
+  "pct_recommended": 85.6,
+  "sparsity_pct": 99.992
+ },
+ "long_tail": {
+  "reviewed_games": 36979,
+  "top1pct_share": 55.53,
+  "top5pct_share": 83.96,
+  "games_lt50": 20235,
+  "games_lt50_pct": 54.72
+ },
+ "users": {
+  "median_reviews": 1.0,
+  "users_ge10": 658316,
+  "users_ge20": 204674
+ },
+ "catalogue": {
+  "all_products": 50872,
+  "dropped": 4902,
+  "software": 839,
+  "dlc_like": 4102,
+  "games": 45970,
+  "tag_source": {
+   "kaggle": 45001,
+   "steamspy": 841,
+   "none": 128
+  },
+  "review_share_kaggle_pct": 49.19,
+  "reviewed_games_kaggle": 36411,
+  "review_share_steamspy_pct": 50.6,
+  "reviewed_games_steamspy": 557,
+  "review_share_none_pct": 0.21,
+  "reviewed_games_none": 11,
+  "untagged_with_reviews": [
+   [
+    1449850,
+    "Yu-Gi-Oh! Master Duel",
+    34878
+   ],
+   [
+    872200,
+    "Rogue Company",
+    14879
+   ],
+   [
+    985810,
+    "GrandChase",
+    8547
+   ],
+   [
+    1997040,
+    "MARVEL SNAP",
+    6645
+   ],
+   [
+    1869590,
+    "Omega Strikers",
+    5366
+   ],
+   [
+    1797880,
+    "Lost Light",
+    4566
+   ],
+   [
+    1671200,
+    "Honkai Impact 3rd",
+    4344
+   ],
+   [
+    1974050,
+    "Torchlight: Infinite",
+    2415
+   ],
+   [
+    2167580,
+    "Summoners War: Chronicles",
+    1127
+   ],
+   [
+    1976440,
+    "CounterSide",
+    617
+   ],
+   [
+    1973710,
+    "ヘブンバーンズレッド",
+    598
+   ]
+  ],
+  "mean_tags_per_tagged_game": 12.67
+ },
+ "questions": {
+  "valid_questions": {
+   "n": 10000,
+   "distinct_answers": 2788,
+   "median_hist_pos": 16.0,
+   "top10_answer_share_pct": 9.4,
+   "answer_date_min": "2022-01-01",
+   "answer_date_max": "2022-06-30"
+  },
+  "valid_cold_questions": {
+   "n": 5000,
+   "distinct_answers": 612,
+   "median_hist_pos": 17.0,
+   "top10_answer_share_pct": 49.0,
+   "answer_date_min": "2022-01-01",
+   "answer_date_max": "2022-06-30"
+  },
+  "test_questions": {
+   "n": 10000,
+   "distinct_answers": 2770,
+   "median_hist_pos": 16.0,
+   "top10_answer_share_pct": 8.4,
+   "answer_date_min": "2022-07-01",
+   "answer_date_max": "2022-12-31"
+  },
+  "test_cold_questions": {
+   "n": 5000,
+   "distinct_answers": 637,
+   "median_hist_pos": 17.0,
+   "top10_answer_share_pct": 36.1,
+   "answer_date_min": "2022-07-01",
+   "answer_date_max": "2022-12-31",
+   "entropy_zero2_1583720_count": 115,
+   "top5_answers": [
+    [
+     1332010,
+     "Stray",
+     418
+    ],
+    [
+     1938090,
+     "Call of Duty®",
+     306
+    ],
+    [
+     1817070,
+     "Marvel’s Spider-Man Remastered",
+     288
+    ],
+    [
+     1313140,
+     "Cult of the Lamb",
+     214
+    ],
+    [
+     1361210,
+     "Warhammer 40000: Darktide",
+     136
+    ]
+   ]
+  }
+ }
+}

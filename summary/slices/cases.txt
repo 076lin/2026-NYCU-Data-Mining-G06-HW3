@@ -1,0 +1,46 @@
+questions of each kind (test): {'W1': 26, 'C1': 57, 'C2': 2}
+
+== W1  user 32707  answer 1987080 Inside the Backrooms  date 2022-11-23
+   ranks: MostPop=86, RecentPop30=28, Selected_Logistic=2, LightGBM_A=31
+   answer history reviews 57; released 2022-06-20; tag source steamspy; answer tags: Horror|Multiplayer|Survival Horror|Puzzle|Psychological Horror|Co-op
+   user: 16 liked, 4 disliked in visible history; 10 most recent liked games:
+     - Crab Game | Psychological Horror|Multiplayer|Free to Play|Battle Royale|PvP | shared tags with answer: 6
+     - Far Cry® 4 | Open World|Action|FPS|Co-op|Adventure | shared tags with answer: 9
+     - Happy Game | Horror|Cute|Psychedelic|Dark|Casual | shared tags with answer: 5
+     - Sniper Elite 4 | Sniper|Action|Multiplayer|Shooter|War | shared tags with answer: 6
+     - KARDS - The WWII Card Game | Free to Play|Card Game|World War II|Trading Card Game|Wargame | shared tags with answer: 1
+     - Severed Steel | FPS|Action|Bullet Time|Parkour|Shooter | shared tags with answer: 3
+     - Townscaper | Controller|City Builder|Sandbox|Singleplayer|Relaxing | shared tags with answer: 1
+     - SUPERHOT | Action|FPS|Bullet Time|Time Manipulation|Indie | shared tags with answer: 5
+     - Hotline Miami 2: Wrong Number | Great Soundtrack|Gore|Pixel Graphics|Violent|Action | shared tags with answer: 1
+     - Hotline Miami | Great Soundtrack|Violent|Action|Indie|Top-Down | shared tags with answer: 1
+
+== C1  user 403995  answer 1817070 Marvel’s Spider-Man Remastered  date 2022-12-07
+   ranks: Newest=38, Full_Logistic=1, No_Tags_Genres_Logistic=37
+   answer history reviews 0; released 2022-08-12; tag source steamspy; answer tags: Open World|Superhero|Action|Singleplayer|Story Rich|Adventure
+   user: 12 liked, 3 disliked in visible history; 10 most recent liked games:
+     - FIFA 22 | Football (Soccer)|Sports|Multiplayer|Controller|Competitive | shared tags with answer: 3
+     - Bayonetta | Action|Female Protagonist|Hack and Slash|Sexual Content|Nudity | shared tags with answer: 6
+     - DARK SOULS™ III | Souls-like|Dark Fantasy|Difficult|RPG|Atmospheric | shared tags with answer: 10
+     - Hades | Action Roguelike|Roguelite|Hack and Slash|Indie|Mythology | shared tags with answer: 5
+     - Halo: The Master Chief Collection | Great Soundtrack|FPS|Classic|Multiplayer|Story Rich | shared tags with answer: 9
+     - My Friend Pedro | Action|Indie|Shooter|Parkour|Violent | shared tags with answer: 7
+     - Devil May Cry 5 | Action|Hack and Slash|Great Soundtrack|Character Action Game|Demons | shared tags with answer: 8
+     - Devil May Cry 4 Special Edition | Action|Hack and Slash|Character Action Game|Great Soundtrack|Singleplayer | shared tags with answer: 8
+     - Forza Horizon 4 | Racing|Open World|Driving|Multiplayer|Automobile Sim | shared tags with answer: 10
+     - The Crew™ 2 | Racing|Open World|Automobile Sim|Multiplayer|Driving | shared tags with answer: 7
+
+== C2  user 8773653  answer 1976440 CounterSide  date 2022-09-07
+   ranks: Newest=3, Full_Logistic=21, No_Tags_Genres_Logistic=3
+   answer history reviews 0; released 2022-09-01; tag source none; answer tags: (no tags)
+   user: 40 liked, 9 disliked in visible history; 10 most recent liked games:
+     - Phantasy Star Online 2 New Genesis | Open World|Free to Play|MMORPG|Character Customization|Massively Multiplayer | shared tags with answer: 0
+     - Destiny 2 | Free to Play|Open World|Looter Shooter|Multiplayer|MMORPG | shared tags with answer: 0
+     - Cloudpunk | Cyberpunk|Open World|Sci-fi|Atmospheric|Futuristic | shared tags with answer: 0
+     - Kingdom: Classic | Free to Play|Singleplayer|Simulation|Strategy|Base Building | shared tags with answer: 0
+     - Ultimate Epic Battle Simulator | Simulation|Sandbox|War|Strategy|Action | shared tags with answer: 0
+     - Skater Frog | Free to Play|Casual|Nudity|Action|Skateboarding | shared tags with answer: 0
+     - Retrowave | Racing|Indie|1980s|Casual|Simulation | shared tags with answer: 0
+     - Conan Exiles | Survival|Open World|Nudity|Building|Open World Survival Craft | shared tags with answer: 0
+     - Project Warlock | FPS|Retro|Pixel Graphics|Gore|Blood | shared tags with answer: 0
+     - Hotline Miami | Great Soundtrack|Violent|Action|Indie|Top-Down | shared tags with answer: 0

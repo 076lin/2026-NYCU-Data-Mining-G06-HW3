@@ -1,0 +1,125 @@
+[
+  {
+    "case": "R1_recovered",
+    "user_id": 12081808,
+    "answer": "Symphony of War: The Nephilim Saga",
+    "answer_date": "2022-07-02",
+    "history": [
+      {
+        "title": "Teenage Mutant Ninja Turtles: Shredder's Revenge",
+        "date": "2022-06-19"
+      },
+      {
+        "title": "Rogue Empire: Dungeon Crawler RPG",
+        "date": "2022-06-07"
+      },
+      {
+        "title": "Survivalist: Invisible Strain",
+        "date": "2022-06-07"
+      },
+      {
+        "title": "Core Keeper",
+        "date": "2022-06-07"
+      },
+      {
+        "title": "Necesse",
+        "date": "2022-05-04"
+      }
+    ],
+    "answer_ranks": {
+      "itemknn": 93,
+      "activity_only": 1,
+      "itemknn_all_time": 63,
+      "itemknn_temporal": 7,
+      "itemknn_all_time_matched": 67,
+      "mostpop": 46
+    },
+    "answer_itemknn_score": 0.003204460721462965,
+    "answer_review_count_all_time": 1558,
+    "answer_review_count_30_days": 1558,
+    "answer_review_count_90_days": 1558,
+    "answer_positive_count_90_days": 1504
+  },
+  {
+    "case": "R2_displaced",
+    "user_id": 872243,
+    "answer": "Warbanners",
+    "answer_date": "2022-09-27",
+    "history": [
+      {
+        "title": "Stellaris",
+        "date": "2022-06-27"
+      },
+      {
+        "title": "Splitgate",
+        "date": "2022-06-14"
+      },
+      {
+        "title": "Cyberpunk 2077",
+        "date": "2022-05-12"
+      },
+      {
+        "title": "STAR WARS™ Battlefront™ II",
+        "date": "2022-05-02"
+      },
+      {
+        "title": "Phoenix Point",
+        "date": "2022-04-25"
+      }
+    ],
+    "answer_ranks": {
+      "itemknn": 9,
+      "activity_only": 91,
+      "itemknn_all_time": 40,
+      "itemknn_temporal": 39,
+      "itemknn_all_time_matched": 38,
+      "mostpop": 82
+    },
+    "answer_itemknn_score": 0.008660423569381237,
+    "answer_review_count_all_time": 111,
+    "answer_review_count_30_days": 0,
+    "answer_review_count_90_days": 0,
+    "answer_positive_count_90_days": 0
+  },
+  {
+    "case": "R3_reordered",
+    "user_id": 52905,
+    "answer": "Happy Game",
+    "answer_date": "2022-11-16",
+    "history": [
+      {
+        "title": "Martha Is Dead",
+        "date": "2022-06-15"
+      },
+      {
+        "title": "Beckett",
+        "date": "2022-03-03"
+      },
+      {
+        "title": "Cooking Companions",
+        "date": "2022-01-05"
+      },
+      {
+        "title": "I Make Saints (Steam Edition)",
+        "date": "2022-01-03"
+      },
+      {
+        "title": "Inscryption",
+        "date": "2021-11-26"
+      }
+    ],
+    "answer_ranks": {
+      "itemknn": 10,
+      "activity_only": 27,
+      "itemknn_all_time": 8,
+      "itemknn_temporal": 1,
+      "itemknn_all_time_matched": 10,
+      "mostpop": 53
+    },
+    "answer_itemknn_score": 0.011196761392056942,
+    "answer_review_count_all_time": 773,
+    "answer_review_count_30_days": 24,
+    "answer_review_count_90_days": 52,
+    "answer_positive_count_90_days": 46
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "source_counts": {
+    "kaggle": 49628,
+    "steamspy": 854,
+    "none": 390
+  },
+  "excluded_software": [
+    1196310,
+    1588530,
+    431730,
+    431960,
+    1366800,
+    2199970
+  ],
+  "rows": {
+    "train": 30751932,
+    "valid": 4328940,
+    "test": 5158111
+  },
+  "pre_filter_cache_rows": 40441536,
+  "questions": {
+    "valid_questions.csv": {
+      "n": 10000,
+      "sha256": "fb50b73d1a545d1f9c990cd01203a7671a4a55434936669203577ce4b312ef64",
+      "steamspy": {
+        "answers_missing": 0.001,
+        "distractors_missing": 0.0005202020202020202
+      },
+      "kaggle_only": {
+        "answers_missing": 0.481,
+        "distractors_missing": 0.1516858585858586
+      }
+    },
+    "valid_cold_questions.csv": {
+      "n": 5000,
+      "sha256": "b1d26a79b12de9b56604472ca754b5d70532b1e1b013ad77c4d233fa45ca6a63",
+      "steamspy": {
+        "answers_missing": 0.0292,
+        "distractors_missing": 0.005680808080808081
+      },
+      "kaggle_only": {
+        "answers_missing": 0.5904,
+        "distractors_missing": 0.008959595959595959
+      }
+    },
+    "test_questions.csv": {
+      "n": 10000,
+      "sha256": "4fe94ec41ffc7571d19960b2a46d2b84e4fda583f9004cc3022a781f3e996f66",
+      "steamspy": {
+        "answers_missing": 0.0024,
+        "distractors_missing": 0.0008505050505050505
+      },
+      "kaggle_only": {
+        "answers_missing": 0.5107,
+        "distractors_missing": 0.1563848484848485
+      }
+    },
+    "test_cold_questions.csv": {
+      "n": 5000,
+      "sha256": "9c0de85261c1125d357fcf503fddf109dc88f42e3aa81faf55823236a2a531c2",
+      "steamspy": {
+        "answers_missing": 0.0234,
+        "distractors_missing": 0.006791919191919192
+      },
+      "kaggle_only": {
+        "answers_missing": 0.5502,
+        "distractors_missing": 0.012371717171717173
+      }
+    }
+  }
+}

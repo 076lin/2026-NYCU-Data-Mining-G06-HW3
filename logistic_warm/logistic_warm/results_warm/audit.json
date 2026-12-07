@@ -1,0 +1,68 @@
+{
+  "experiment": "warm",
+  "dataset": "C:\\Users\\User\\Desktop\\資工碩一\\資料探勘\\HW3\\dataset",
+  "eda": "C:\\Users\\User\\Desktop\\資工碩一\\資料探勘\\HW3\\New EDA\\seanlin",
+  "review_alignment": {
+    "train": {
+      "rows": 30751932,
+      "excluded_raw_only": 1,
+      "sum64": "1d2edea5ad8af642",
+      "xor64": "126286fc5c0e7bf4"
+    },
+    "valid": {
+      "rows": 4328940,
+      "excluded_raw_only": 1,
+      "sum64": "240e036576fe0944",
+      "xor64": "d7050004eba4b93a"
+    }
+  },
+  "questions_sha256": {
+    "valid_questions.csv": "fb50b73d1a545d1f9c990cd01203a7671a4a55434936669203577ce4b312ef64",
+    "test_questions.csv": "4fe94ec41ffc7571d19960b2a46d2b84e4fda583f9004cc3022a781f3e996f66"
+  },
+  "cutoffs": {
+    "validation": "2022-01-01",
+    "test": "2022-07-01"
+  },
+  "release_reference": "answer_date",
+  "release_age_missing": "within-query median observed age; all-missing fallback 0",
+  "validation_release": {
+    "questions": 10000,
+    "missing_release": {
+      "correct": 0,
+      "distractors": 0
+    },
+    "release_after_cutoff": {
+      "correct": 714,
+      "distractors": 19023
+    },
+    "release_after_answer_date": {
+      "correct": 284,
+      "distractors": 17283
+    },
+    "zero_age_after_clipping": {
+      "correct": 324,
+      "distractors": 17318
+    }
+  },
+  "test_release": {
+    "questions": 10000,
+    "missing_release": {
+      "correct": 0,
+      "distractors": 0
+    },
+    "release_after_cutoff": {
+      "correct": 587,
+      "distractors": 14471
+    },
+    "release_after_answer_date": {
+      "correct": 250,
+      "distractors": 11029
+    },
+    "zero_age_after_clipping": {
+      "correct": 261,
+      "distractors": 11059
+    }
+  },
+  "runtime_seconds": 359.06
+}

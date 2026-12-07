@@ -1,0 +1,7 @@
+split,method,HR@10,NDCG@10,MRR,n
+validation_oof,Newest,0.85360000,0.52550228,0.43101339,5000
+validation_oof,Full_Logistic,0.92660000,0.74859075,0.69596874,5000
+validation_oof,No_Tags_Genres_Logistic,0.85460000,0.52485133,0.42978049,5000
+test,Newest,0.79580000,0.51202600,0.43431248,5000
+test,Full_Logistic,0.89240000,0.67113944,0.60737646,5000
+test,No_Tags_Genres_Logistic,0.79600000,0.51411117,0.43700736,5000

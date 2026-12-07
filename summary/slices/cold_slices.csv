@@ -1,0 +1,161 @@
+slice,bucket,method,HR@10,NDCG@10,MRR,n
+answer_tag_source,kaggle,Random,0.1000,0.0455,0.0525,2249
+answer_tag_source,kaggle,Newest(A),0.7790,0.4889,0.4096,2249
+answer_tag_source,kaggle,TagCountProbe,0.5038,0.2331,0.1818,2249
+answer_tag_source,kaggle,TagOnly_top3(A),0.2601,0.1577,0.1475,2249
+answer_tag_source,kaggle,TagxRecency_tau7_top3(A),0.7906,0.5537,0.4900,2249
+answer_tag_source,kaggle,LightGBM+age(A),0.7759,0.5412,0.4801,2249
+answer_tag_source,kaggle,LightGBM+age+tag_top3(A),0.8306,0.6131,0.5548,2249
+answer_tag_source,kaggle,LightGBM+age+tag_top1(A),0.8052,0.5717,0.5096,2249
+answer_tag_source,kaggle,LightGBM+age_K1run(A),0.7759,0.5412,0.4801,2249
+answer_tag_source,kaggle,TagOnly_kaggle(B),0.4504,0.2583,0.2203,2249
+answer_tag_source,kaggle,TagOnly_full(B),0.4562,0.2631,0.2259,2249
+answer_tag_source,kaggle,RecencyClipped(B),0.7790,0.4962,0.4194,2249
+answer_tag_source,kaggle,Recency+16xTag_full(B),0.8364,0.5951,0.5280,2249
+answer_tag_source,kaggle,Newest(C),0.7786,0.4969,0.4205,2249
+answer_tag_source,kaggle,Logistic_noTags(C),0.7781,0.4973,0.4212,2249
+answer_tag_source,kaggle,Logistic_full(C),0.8671,0.6340,0.5675,2249
+answer_tag_source,steamspy,Random,0.0942,0.0412,0.0487,2634
+answer_tag_source,steamspy,Newest(A),0.8037,0.5022,0.4187,2634
+answer_tag_source,steamspy,TagCountProbe,0.5983,0.2751,0.2057,2634
+answer_tag_source,steamspy,TagOnly_top3(A),0.2380,0.1690,0.1684,2634
+answer_tag_source,steamspy,TagxRecency_tau7_top3(A),0.8299,0.5751,0.5040,2634
+answer_tag_source,steamspy,LightGBM+age(A),0.7699,0.5098,0.4428,2634
+answer_tag_source,steamspy,LightGBM+age+tag_top3(A),0.8352,0.5987,0.5344,2634
+answer_tag_source,steamspy,LightGBM+age+tag_top1(A),0.8189,0.5637,0.4951,2634
+answer_tag_source,steamspy,LightGBM+age_K1run(A),0.7699,0.5098,0.4428,2634
+answer_tag_source,steamspy,TagOnly_kaggle(B),0.0953,0.0438,0.0511,2634
+answer_tag_source,steamspy,TagOnly_full(B),0.6788,0.4183,0.3517,2634
+answer_tag_source,steamspy,RecencyClipped(B),0.8037,0.5100,0.4291,2634
+answer_tag_source,steamspy,Recency+16xTag_full(B),0.9100,0.7193,0.6635,2634
+answer_tag_source,steamspy,Newest(C),0.8037,0.5106,0.4299,2634
+answer_tag_source,steamspy,Logistic_noTags(C),0.8045,0.5135,0.4334,2634
+answer_tag_source,steamspy,Logistic_full(C),0.9169,0.7190,0.6611,2634
+answer_tag_source,none,Random,0.0513,0.0304,0.0494,117
+answer_tag_source,none,Newest(A),0.9487,0.8952,0.8805,117
+answer_tag_source,none,TagCountProbe,0.0000,0.0000,0.0100,117
+answer_tag_source,none,TagOnly_top3(A),0.0000,0.0000,0.0102,117
+answer_tag_source,none,TagxRecency_tau7_top3(A),0.0000,0.0000,0.0191,117
+answer_tag_source,none,LightGBM+age(A),0.7094,0.3020,0.2049,117
+answer_tag_source,none,LightGBM+age+tag_top3(A),0.2393,0.1086,0.1224,117
+answer_tag_source,none,LightGBM+age+tag_top1(A),0.6923,0.2762,0.1790,117
+answer_tag_source,none,LightGBM+age_K1run(A),0.7094,0.3020,0.2049,117
+answer_tag_source,none,TagOnly_kaggle(B),0.0769,0.0357,0.0485,117
+answer_tag_source,none,TagOnly_full(B),0.0769,0.0357,0.0485,117
+answer_tag_source,none,RecencyClipped(B),0.9487,0.8225,0.7822,117
+answer_tag_source,none,Recency+16xTag_full(B),0.9487,0.8225,0.7822,117
+answer_tag_source,none,Newest(C),0.9487,0.8342,0.7978,117
+answer_tag_source,none,Logistic_noTags(C),0.9487,0.8511,0.8206,117
+answer_tag_source,none,Logistic_full(C),0.8291,0.3082,0.1640,117
+answer_age_days,>30,Random,0.0956,0.0422,0.0502,1182
+answer_age_days,>30,Newest(A),0.1853,0.0599,0.0694,1182
+answer_age_days,>30,TagCountProbe,0.4552,0.2099,0.1703,1182
+answer_age_days,>30,TagOnly_top3(A),0.2310,0.1494,0.1453,1182
+answer_age_days,>30,TagxRecency_tau7_top3(A),0.2758,0.0936,0.0808,1182
+answer_age_days,>30,LightGBM+age(A),0.1971,0.0653,0.0721,1182
+answer_age_days,>30,LightGBM+age+tag_top3(A),0.3959,0.1774,0.1467,1182
+answer_age_days,>30,LightGBM+age+tag_top1(A),0.3173,0.1254,0.1063,1182
+answer_age_days,>30,LightGBM+age_K1run(A),0.1971,0.0653,0.0721,1182
+answer_age_days,>30,TagOnly_kaggle(B),0.2538,0.1412,0.1284,1182
+answer_age_days,>30,TagOnly_full(B),0.5330,0.3253,0.2802,1182
+answer_age_days,>30,RecencyClipped(B),0.1853,0.0599,0.0694,1182
+answer_age_days,>30,Recency+16xTag_full(B),0.6362,0.3603,0.2958,1182
+answer_age_days,>30,Newest(C),0.1861,0.0601,0.0694,1182
+answer_age_days,>30,Logistic_noTags(C),0.1844,0.0598,0.0698,1182
+answer_age_days,>30,Logistic_full(C),0.6396,0.3555,0.2889,1182
+answer_age_days,0-30,Random,0.0962,0.0430,0.0504,3504
+answer_age_days,0-30,Newest(A),0.9837,0.6172,0.5017,3504
+answer_age_days,0-30,TagCountProbe,0.5890,0.2713,0.2025,3504
+answer_age_days,0-30,TagOnly_top3(A),0.2526,0.1677,0.1625,3504
+answer_age_days,0-30,TagxRecency_tau7_top3(A),0.9766,0.7014,0.6139,3504
+answer_age_days,0-30,LightGBM+age(A),0.9806,0.6994,0.6117,3504
+answer_age_days,0-30,LightGBM+age+tag_top3(A),0.9826,0.7648,0.6962,3504
+answer_age_days,0-30,LightGBM+age+tag_top1(A),0.9854,0.7354,0.6567,3504
+answer_age_days,0-30,LightGBM+age_K1run(A),0.9806,0.6994,0.6117,3504
+answer_age_days,0-30,TagOnly_kaggle(B),0.2651,0.1468,0.1327,3504
+answer_age_days,0-30,TagOnly_full(B),0.5965,0.3603,0.3042,3504
+answer_age_days,0-30,RecencyClipped(B),0.9837,0.6277,0.5159,3504
+answer_age_days,0-30,Recency+16xTag_full(B),0.9483,0.7486,0.6873,3504
+answer_age_days,0-30,Newest(C),0.9832,0.6276,0.5160,3504
+answer_age_days,0-30,Logistic_noTags(C),0.9840,0.6301,0.5189,3504
+answer_age_days,0-30,Logistic_full(C),0.9697,0.7704,0.7080,3504
+answer_age_days,<0 (released later),Random,0.0924,0.0441,0.0518,314
+answer_age_days,<0 (released later),Newest(A),1.0000,0.9358,0.9135,314
+answer_age_days,<0 (released later),TagCountProbe,0.3408,0.1593,0.1299,314
+answer_age_days,<0 (released later),TagOnly_top3(A),0.1720,0.1137,0.1127,314
+answer_age_days,<0 (released later),TagxRecency_tau7_top3(A),0.6879,0.6110,0.5901,314
+answer_age_days,<0 (released later),LightGBM+age(A),0.5955,0.2143,0.1333,314
+answer_age_days,<0 (released later),LightGBM+age+tag_top3(A),0.5892,0.2513,0.1804,314
+answer_age_days,<0 (released later),LightGBM+age+tag_top1(A),0.7038,0.2486,0.1409,314
+answer_age_days,<0 (released later),LightGBM+age_K1run(A),0.5955,0.2143,0.1333,314
+answer_age_days,<0 (released later),TagOnly_kaggle(B),0.1401,0.0605,0.0603,314
+answer_age_days,<0 (released later),TagOnly_full(B),0.3280,0.1617,0.1370,314
+answer_age_days,<0 (released later),RecencyClipped(B),1.0000,0.9088,0.8769,314
+answer_age_days,<0 (released later),Recency+16xTag_full(B),1.0000,0.8926,0.8558,314
+answer_age_days,<0 (released later),Newest(C),1.0000,0.9234,0.8965,314
+answer_age_days,<0 (released later),Logistic_noTags(C),1.0000,0.9301,0.9055,314
+answer_age_days,<0 (released later),Logistic_full(C),0.9809,0.7516,0.6833,314
+answer_is_top10_game,other games,Random,0.0988,0.0445,0.0517,3197
+answer_is_top10_game,other games,Newest(A),0.7820,0.4969,0.4190,3197
+answer_is_top10_game,other games,TagCountProbe,0.4958,0.2290,0.1783,3197
+answer_is_top10_game,other games,TagOnly_top3(A),0.2199,0.1338,0.1288,3197
+answer_is_top10_game,other games,TagxRecency_tau7_top3(A),0.7573,0.5287,0.4683,3197
+answer_is_top10_game,other games,LightGBM+age(A),0.7698,0.5277,0.4652,3197
+answer_is_top10_game,other games,LightGBM+age+tag_top3(A),0.7970,0.5824,0.5275,3197
+answer_is_top10_game,other games,LightGBM+age+tag_top1(A),0.7986,0.5623,0.5003,3197
+answer_is_top10_game,other games,LightGBM+age_K1run(A),0.7698,0.5277,0.4652,3197
+answer_is_top10_game,other games,TagOnly_kaggle(B),0.3309,0.1876,0.1654,3197
+answer_is_top10_game,other games,TagOnly_full(B),0.4986,0.2895,0.2452,3197
+answer_is_top10_game,other games,RecencyClipped(B),0.7820,0.5023,0.4262,3197
+answer_is_top10_game,other games,Recency+16xTag_full(B),0.8539,0.6250,0.5608,3197
+answer_is_top10_game,other games,Newest(C),0.7810,0.5023,0.4266,3197
+answer_is_top10_game,other games,Logistic_noTags(C),0.7810,0.5037,0.4284,3197
+answer_is_top10_game,other games,Logistic_full(C),0.8733,0.6312,0.5622,3197
+answer_is_top10_game,top10 games,Random,0.0904,0.0400,0.0483,1803
+answer_is_top10_game,top10 games,Newest(A),0.8209,0.5206,0.4368,1803
+answer_is_top10_game,top10 games,TagCountProbe,0.6234,0.2867,0.2117,1803
+answer_is_top10_game,top10 games,TagOnly_top3(A),0.2823,0.2065,0.2022,1803
+answer_is_top10_game,top10 games,TagxRecency_tau7_top3(A),0.8558,0.5934,0.5184,1803
+answer_is_top10_game,top10 games,LightGBM+age(A),0.7737,0.5038,0.4342,1803
+answer_is_top10_game,top10 games,LightGBM+age+tag_top3(A),0.8586,0.6138,0.5453,1803
+answer_is_top10_game,top10 games,LightGBM+age+tag_top1(A),0.8297,0.5575,0.4834,1803
+answer_is_top10_game,top10 games,LightGBM+age_K1run(A),0.7737,0.5038,0.4342,1803
+answer_is_top10_game,top10 games,TagOnly_kaggle(B),0.1192,0.0558,0.0593,1803
+answer_is_top10_game,top10 games,TagOnly_full(B),0.6816,0.4284,0.3638,1803
+answer_is_top10_game,top10 games,RecencyClipped(B),0.8209,0.5267,0.4450,1803
+answer_is_top10_game,top10 games,Recency+16xTag_full(B),0.9201,0.7382,0.6843,1803
+answer_is_top10_game,top10 games,Newest(C),0.8220,0.5292,0.4480,1803
+answer_is_top10_game,top10 games,Logistic_noTags(C),0.8225,0.5326,0.4523,1803
+answer_is_top10_game,top10 games,Logistic_full(C),0.9262,0.7420,0.6875,1803
+answer_released_by_question_date,released,Random,0.0960,0.0428,0.0504,4686
+answer_released_by_question_date,released,Newest(A),0.7823,0.4766,0.3927,4686
+answer_released_by_question_date,released,TagCountProbe,0.5553,0.2558,0.1944,4686
+answer_released_by_question_date,released,TagOnly_top3(A),0.2471,0.1631,0.1581,4686
+answer_released_by_question_date,released,TagxRecency_tau7_top3(A),0.7998,0.5481,0.4794,4686
+answer_released_by_question_date,released,LightGBM+age(A),0.7830,0.5395,0.4755,4686
+answer_released_by_question_date,released,LightGBM+age+tag_top3(A),0.8346,0.6167,0.5576,4686
+answer_released_by_question_date,released,LightGBM+age+tag_top1(A),0.8169,0.5815,0.5179,4686
+answer_released_by_question_date,released,LightGBM+age_K1run(A),0.7830,0.5395,0.4755,4686
+answer_released_by_question_date,released,TagOnly_kaggle(B),0.2623,0.1454,0.1316,4686
+answer_released_by_question_date,released,TagOnly_full(B),0.5805,0.3515,0.2981,4686
+answer_released_by_question_date,released,RecencyClipped(B),0.7823,0.4845,0.4033,4686
+answer_released_by_question_date,released,Recency+16xTag_full(B),0.8696,0.6506,0.5885,4686
+answer_released_by_question_date,released,Newest(C),0.7821,0.4845,0.4033,4686
+answer_released_by_question_date,released,Logistic_noTags(C),0.7823,0.4862,0.4056,4686
+answer_released_by_question_date,released,Logistic_full(C),0.8865,0.6657,0.6023,4686
+answer_released_by_question_date,not yet (early access),Random,0.0924,0.0441,0.0518,314
+answer_released_by_question_date,not yet (early access),Newest(A),1.0000,0.9358,0.9135,314
+answer_released_by_question_date,not yet (early access),TagCountProbe,0.3408,0.1593,0.1299,314
+answer_released_by_question_date,not yet (early access),TagOnly_top3(A),0.1720,0.1137,0.1127,314
+answer_released_by_question_date,not yet (early access),TagxRecency_tau7_top3(A),0.6879,0.6110,0.5901,314
+answer_released_by_question_date,not yet (early access),LightGBM+age(A),0.5955,0.2143,0.1333,314
+answer_released_by_question_date,not yet (early access),LightGBM+age+tag_top3(A),0.5892,0.2513,0.1804,314
+answer_released_by_question_date,not yet (early access),LightGBM+age+tag_top1(A),0.7038,0.2486,0.1409,314
+answer_released_by_question_date,not yet (early access),LightGBM+age_K1run(A),0.5955,0.2143,0.1333,314
+answer_released_by_question_date,not yet (early access),TagOnly_kaggle(B),0.1401,0.0605,0.0603,314
+answer_released_by_question_date,not yet (early access),TagOnly_full(B),0.3280,0.1617,0.1370,314
+answer_released_by_question_date,not yet (early access),RecencyClipped(B),1.0000,0.9088,0.8769,314
+answer_released_by_question_date,not yet (early access),Recency+16xTag_full(B),1.0000,0.8926,0.8558,314
+answer_released_by_question_date,not yet (early access),Newest(C),1.0000,0.9234,0.8965,314
+answer_released_by_question_date,not yet (early access),Logistic_noTags(C),1.0000,0.9301,0.9055,314
+answer_released_by_question_date,not yet (early access),Logistic_full(C),0.9809,0.7516,0.6833,314

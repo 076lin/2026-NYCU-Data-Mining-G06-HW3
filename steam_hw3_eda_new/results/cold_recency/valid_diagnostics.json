@@ -1,0 +1,12 @@
+{
+  "question_sha256": "b1d26a79b12de9b56604472ca754b5d70532b1e1b013ad77c4d233fa45ca6a63",
+  "negative_age_answers": 92,
+  "negative_age_distractors": 3922,
+  "paired_hybrid_minus_clipped_ndcg": {
+    "delta": 0.19863840569130833,
+    "ci": [
+      0.18917558710676838,
+      0.20690155572877517
+    ]
+  }
+}

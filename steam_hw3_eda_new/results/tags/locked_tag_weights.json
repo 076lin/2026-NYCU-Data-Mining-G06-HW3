@@ -1,0 +1,12 @@
+{
+  "weights": {
+    "warm": 0.5,
+    "cold": 0.05
+  },
+  "selection": "Maximize mean validation NDCG@10 across both sources, separately by warm/cold.",
+  "missing_tags": "Keep candidate at its original ItemKNN position.",
+  "validation_question_sha256": {
+    "valid_questions.csv": "fb50b73d1a545d1f9c990cd01203a7671a4a55434936669203577ce4b312ef64",
+    "valid_cold_questions.csv": "b1d26a79b12de9b56604472ca754b5d70532b1e1b013ad77c4d233fa45ca6a63"
+  }
+}

@@ -1,0 +1,89 @@
+slice,bucket,n,method,reference,delta_ndcg,ci_low,ci_high,significant
+answer_tag_source,kaggle,2249,LightGBM+age+tag_top3(A),LightGBM+age(A),0.0719,0.0627,0.0820,True
+answer_tag_source,kaggle,2249,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0305,0.0234,0.0375,True
+answer_tag_source,kaggle,2249,Recency+16xTag_full(B),RecencyClipped(B),0.0989,0.0857,0.1120,True
+answer_tag_source,kaggle,2249,Logistic_full(C),Logistic_noTags(C),0.1367,0.1235,0.1487,True
+answer_tag_source,kaggle,2249,LightGBM+age+tag_top3(A),Newest(A),0.1241,0.1128,0.1346,True
+answer_tag_source,kaggle,2249,Recency+16xTag_full(B),Newest(A),0.1062,0.0932,0.1197,True
+answer_tag_source,kaggle,2249,Logistic_full(C),Newest(A),0.1450,0.1322,0.1572,True
+answer_tag_source,kaggle,2249,Logistic_full(C),LightGBM+age+tag_top3(A),0.0209,0.0087,0.0326,True
+answer_tag_source,steamspy,2634,LightGBM+age+tag_top3(A),LightGBM+age(A),0.0889,0.0796,0.0983,True
+answer_tag_source,steamspy,2634,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0539,0.0462,0.0611,True
+answer_tag_source,steamspy,2634,Recency+16xTag_full(B),RecencyClipped(B),0.2093,0.1958,0.2223,True
+answer_tag_source,steamspy,2634,Logistic_full(C),Logistic_noTags(C),0.2055,0.1934,0.2175,True
+answer_tag_source,steamspy,2634,LightGBM+age+tag_top3(A),Newest(A),0.0965,0.0846,0.1084,True
+answer_tag_source,steamspy,2634,Recency+16xTag_full(B),Newest(A),0.2171,0.2040,0.2293,True
+answer_tag_source,steamspy,2634,Logistic_full(C),Newest(A),0.2168,0.2046,0.2282,True
+answer_tag_source,steamspy,2634,Logistic_full(C),LightGBM+age+tag_top3(A),0.1202,0.1089,0.1314,True
+answer_tag_source,none,117,LightGBM+age+tag_top3(A),LightGBM+age(A),-0.1934,-0.2248,-0.1606,True
+answer_tag_source,none,117,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),-0.0258,-0.0482,-0.0015,True
+answer_tag_source,none,117,Recency+16xTag_full(B),RecencyClipped(B),0.0000,0.0000,0.0000,False
+answer_tag_source,none,117,Logistic_full(C),Logistic_noTags(C),-0.5428,-0.5843,-0.5046,True
+answer_tag_source,none,117,LightGBM+age+tag_top3(A),Newest(A),-0.7866,-0.8497,-0.7183,True
+answer_tag_source,none,117,Recency+16xTag_full(B),Newest(A),-0.0728,-0.1003,-0.0473,True
+answer_tag_source,none,117,Logistic_full(C),Newest(A),-0.5870,-0.6210,-0.5520,True
+answer_tag_source,none,117,Logistic_full(C),LightGBM+age+tag_top3(A),0.1996,0.1473,0.2505,True
+answer_age_days,>30,1182,LightGBM+age+tag_top3(A),LightGBM+age(A),0.1120,0.0987,0.1248,True
+answer_age_days,>30,1182,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0600,0.0497,0.0705,True
+answer_age_days,>30,1182,Recency+16xTag_full(B),RecencyClipped(B),0.3005,0.2819,0.3181,True
+answer_age_days,>30,1182,Logistic_full(C),Logistic_noTags(C),0.2957,0.2787,0.3133,True
+answer_age_days,>30,1182,LightGBM+age+tag_top3(A),Newest(A),0.1175,0.1045,0.1289,True
+answer_age_days,>30,1182,Recency+16xTag_full(B),Newest(A),0.3005,0.2819,0.3181,True
+answer_age_days,>30,1182,Logistic_full(C),Newest(A),0.2956,0.2788,0.3134,True
+answer_age_days,>30,1182,Logistic_full(C),LightGBM+age+tag_top3(A),0.1781,0.1631,0.1954,True
+answer_age_days,0-30,3504,LightGBM+age+tag_top3(A),LightGBM+age(A),0.0654,0.0580,0.0733,True
+answer_age_days,0-30,3504,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0360,0.0294,0.0422,True
+answer_age_days,0-30,3504,Recency+16xTag_full(B),RecencyClipped(B),0.1209,0.1110,0.1321,True
+answer_age_days,0-30,3504,Logistic_full(C),Logistic_noTags(C),0.1403,0.1305,0.1500,True
+answer_age_days,0-30,3504,LightGBM+age+tag_top3(A),Newest(A),0.1477,0.1403,0.1567,True
+answer_age_days,0-30,3504,Recency+16xTag_full(B),Newest(A),0.1314,0.1214,0.1424,True
+answer_age_days,0-30,3504,Logistic_full(C),Newest(A),0.1532,0.1437,0.1637,True
+answer_age_days,0-30,3504,Logistic_full(C),LightGBM+age+tag_top3(A),0.0056,-0.0027,0.0144,False
+answer_age_days,<0 (released later),314,LightGBM+age+tag_top3(A),LightGBM+age(A),0.0370,0.0014,0.0713,True
+answer_age_days,<0 (released later),314,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0343,0.0175,0.0519,True
+answer_age_days,<0 (released later),314,Recency+16xTag_full(B),RecencyClipped(B),-0.0162,-0.0385,0.0080,False
+answer_age_days,<0 (released later),314,Logistic_full(C),Logistic_noTags(C),-0.1785,-0.2136,-0.1424,True
+answer_age_days,<0 (released later),314,LightGBM+age+tag_top3(A),Newest(A),-0.6845,-0.7189,-0.6502,True
+answer_age_days,<0 (released later),314,Recency+16xTag_full(B),Newest(A),-0.0432,-0.0694,-0.0163,True
+answer_age_days,<0 (released later),314,Logistic_full(C),Newest(A),-0.1842,-0.2248,-0.1441,True
+answer_age_days,<0 (released later),314,Logistic_full(C),LightGBM+age+tag_top3(A),0.5003,0.4726,0.5302,True
+answer_is_top10_game,other games,3197,LightGBM+age+tag_top3(A),LightGBM+age(A),0.0547,0.0459,0.0627,True
+answer_is_top10_game,other games,3197,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0347,0.0284,0.0407,True
+answer_is_top10_game,other games,3197,Recency+16xTag_full(B),RecencyClipped(B),0.1227,0.1122,0.1332,True
+answer_is_top10_game,other games,3197,Logistic_full(C),Logistic_noTags(C),0.1275,0.1159,0.1381,True
+answer_is_top10_game,other games,3197,LightGBM+age+tag_top3(A),Newest(A),0.0855,0.0742,0.0966,True
+answer_is_top10_game,other games,3197,Recency+16xTag_full(B),Newest(A),0.1281,0.1179,0.1388,True
+answer_is_top10_game,other games,3197,Logistic_full(C),Newest(A),0.1343,0.1225,0.1454,True
+answer_is_top10_game,other games,3197,Logistic_full(C),LightGBM+age+tag_top3(A),0.0488,0.0388,0.0589,True
+answer_is_top10_game,top10 games,1803,LightGBM+age+tag_top3(A),LightGBM+age(A),0.1100,0.0981,0.1228,True
+answer_is_top10_game,top10 games,1803,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0537,0.0439,0.0633,True
+answer_is_top10_game,top10 games,1803,Recency+16xTag_full(B),RecencyClipped(B),0.2115,0.1954,0.2291,True
+answer_is_top10_game,top10 games,1803,Logistic_full(C),Logistic_noTags(C),0.2093,0.1939,0.2249,True
+answer_is_top10_game,top10 games,1803,LightGBM+age+tag_top3(A),Newest(A),0.0933,0.0768,0.1094,True
+answer_is_top10_game,top10 games,1803,Recency+16xTag_full(B),Newest(A),0.2177,0.2014,0.2351,True
+answer_is_top10_game,top10 games,1803,Logistic_full(C),Newest(A),0.2214,0.2062,0.2373,True
+answer_is_top10_game,top10 games,1803,Logistic_full(C),LightGBM+age+tag_top3(A),0.1281,0.1138,0.1414,True
+answer_released_by_question_date,released,4686,LightGBM+age+tag_top3(A),LightGBM+age(A),0.0772,0.0706,0.0842,True
+answer_released_by_question_date,released,4686,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0420,0.0363,0.0478,True
+answer_released_by_question_date,released,4686,Recency+16xTag_full(B),RecencyClipped(B),0.1662,0.1560,0.1756,True
+answer_released_by_question_date,released,4686,Logistic_full(C),Logistic_noTags(C),0.1795,0.1701,0.1888,True
+answer_released_by_question_date,released,4686,LightGBM+age+tag_top3(A),Newest(A),0.1401,0.1329,0.1473,True
+answer_released_by_question_date,released,4686,Recency+16xTag_full(B),Newest(A),0.1740,0.1639,0.1834,True
+answer_released_by_question_date,released,4686,Logistic_full(C),Newest(A),0.1891,0.1793,0.1983,True
+answer_released_by_question_date,released,4686,Logistic_full(C),LightGBM+age+tag_top3(A),0.0491,0.0403,0.0573,True
+answer_released_by_question_date,not yet (early access),314,LightGBM+age+tag_top3(A),LightGBM+age(A),0.0370,0.0014,0.0713,True
+answer_released_by_question_date,not yet (early access),314,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0343,0.0175,0.0519,True
+answer_released_by_question_date,not yet (early access),314,Recency+16xTag_full(B),RecencyClipped(B),-0.0162,-0.0385,0.0080,False
+answer_released_by_question_date,not yet (early access),314,Logistic_full(C),Logistic_noTags(C),-0.1785,-0.2136,-0.1424,True
+answer_released_by_question_date,not yet (early access),314,LightGBM+age+tag_top3(A),Newest(A),-0.6845,-0.7189,-0.6502,True
+answer_released_by_question_date,not yet (early access),314,Recency+16xTag_full(B),Newest(A),-0.0432,-0.0694,-0.0163,True
+answer_released_by_question_date,not yet (early access),314,Logistic_full(C),Newest(A),-0.1842,-0.2248,-0.1441,True
+answer_released_by_question_date,not yet (early access),314,Logistic_full(C),LightGBM+age+tag_top3(A),0.5003,0.4726,0.5302,True
+all,all,5000,LightGBM+age+tag_top3(A),LightGBM+age(A),0.0747,0.0674,0.0815,True
+all,all,5000,LightGBM+age+tag_top1(A),LightGBM+age_K1run(A),0.0415,0.0359,0.0467,True
+all,all,5000,Recency+16xTag_full(B),RecencyClipped(B),0.1547,0.1451,0.1643,True
+all,all,5000,Logistic_full(C),Logistic_noTags(C),0.1570,0.1479,0.1664,True
+all,all,5000,LightGBM+age+tag_top3(A),Newest(A),0.0883,0.0788,0.0973,True
+all,all,5000,Recency+16xTag_full(B),Newest(A),0.1604,0.1510,0.1700,True
+all,all,5000,Logistic_full(C),Newest(A),0.1657,0.1566,0.1749,True
+all,all,5000,Logistic_full(C),LightGBM+age+tag_top3(A),0.0774,0.0688,0.0858,True

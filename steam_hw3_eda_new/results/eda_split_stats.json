@@ -1,0 +1,37 @@
+{
+  "config": {
+    "data_start": "2014-01-01",
+    "valid_start": "2022-01-01",
+    "test_start": "2022-07-01",
+    "min_hist_pos": 10,
+    "warm_min_hist": 10,
+    "n_neg": 99,
+    "n_users_warm": 10000,
+    "n_users_cold": 5000,
+    "neg_weight": "sqrt(pop+1)",
+    "drop_software": true,
+    "drop_dlc_like": true,
+    "seed": 2026
+  },
+  "rows": {
+    "train": 30751932,
+    "valid": 4328940,
+    "test": 5158111
+  },
+  "valid_questions.csv": {
+    "questions": 10000,
+    "eligible_users": 155967
+  },
+  "valid_cold_questions.csv": {
+    "questions": 5000,
+    "eligible_users": 71370
+  },
+  "test_questions.csv": {
+    "questions": 10000,
+    "eligible_users": 193761
+  },
+  "test_cold_questions.csv": {
+    "questions": 5000,
+    "eligible_users": 104633
+  }
+}

@@ -1,0 +1,97 @@
+== 1. catalogue (45,970 games): tag count used by the models, by tag source
+n_tags        0   1-4   5-19     20    All
+tag_source                                
+kaggle        0  8248  21430  15323  45001
+none        128     0      0      0    128
+steamspy      0     4     48    789    841
+All         128  8252  21478  16112  45970
+
+   raw Kaggle metadata tag count (before backfill), all catalogue games
+{'0': 969, '1-4': 8248, '5-19': 21430, '20': 15323}
+   max raw Kaggle tags: 20 | SteamSpy-sourced games' SteamSpy tag count: {0: 128, 1: 2, 3: 1, 4: 1, 5: 2, 7: 1, 8: 1, 9: 3, 10: 1, 11: 1, 12: 2, 13: 4, 14: 5, 15: 1, 16: 3, 17: 6, 18: 10, 19: 8, 20: 789}
+
+== 2. Kaggle-tagged games with 1-4 tags: Steam reviews at crawl (user_reviews) and release year
+   n = 8248 | median user_reviews 28.0 | share with user_reviews < 50: 0.691
+   examples: [[362790, 'Word Wonders: The Tower of Babel', 2015, 14, 2], [2011638, "Monster Hunter Rise - 'Summer Top' Hunter layered armor piece", 2022, 10, 1], [676620, 'Robots: create AI', 2017, 13, 3], [613410, 'Delphinia Chronicle', 2017, 15, 3], [375450, "NOBUNAGA'S AMBITION: Sphere of Influence - Ascension", 2016, 657, 4], [756040, 'RollerCoaster Legends', 2017, 26, 3], [659860, '作业本战记（exercise book epic）', 2017, 19, 4], [609200, 'Heroine Anthem Zero - Art Book', 2017, 11, 3]]
+
+== 3. Kaggle-tagged games: share with 20 tags / with <=4 tags, by Steam review count at crawl (user_reviews)
+                  n  median  share20  share_le4
+user_reviews                                   
+10-49         22542    11.0    0.273      0.253
+50-199        10940    12.0    0.315      0.183
+200-999        7030    15.0    0.384      0.072
+1k-9.9k        3815    20.0    0.625      0.010
+10k+            674    20.0    0.957      0.000
+
+== 4. Kaggle-tagged games: same, by release year (games with user_reviews < 50 only, to hold popularity low)
+         n  median  share20  share_le4
+year                                  
+2010    47     2.0    0.043      0.809
+2011    54     2.0    0.000      0.815
+2012   117     2.0    0.017      0.735
+2013   158     1.0    0.013      0.848
+2014   450     4.0    0.064      0.516
+2015   969     4.0    0.064      0.502
+2016  1565     5.0    0.065      0.481
+2017  2196     5.0    0.090      0.439
+2018  2685     5.0    0.125      0.401
+2019  2229     6.0    0.159      0.360
+2020  2895    13.0    0.294      0.119
+2021  3384    18.0    0.457      0.076
+2022  3883    18.0    0.449      0.073
+2023  1830    20.0    0.505      0.071
+
+== 5. cold test: tag count of answers vs distractors
+   all: answers n=5000 mean 19.1, share 20 = 0.89, <=4 = 0.02 | distractors n=495000 mean 8.0, share 20 = 0.17, <=4 = 0.48
+   Kaggle-tagged games only: answers n=2249 mean 19.1, share 20 = 0.81, <=4 = 0.00 | distractors n=488876 mean 8.1, share 20 = 0.17, <=4 = 0.48
+   released <= 30 days before the question (incl. early access): answers n=3818 mean 19.0, share 20 = 0.88, <=4 = 0.03 | distractors n=38044 mean 16.3, share 20 = 0.54, <=4 = 0.08
+   Kaggle-tagged AND released <= 30 days: answers n=1682 mean 19.1, share 20 = 0.81, <=4 = 0.00 | distractors n=36891 mean 16.3, share 20 = 0.54, <=4 = 0.07
+   released > 30 days before: answers n=1182 mean 19.5, share 20 = 0.90, <=4 = 0.00 | distractors n=456956 mean 7.4, share 20 = 0.14, <=4 = 0.52
+   distractors never reviewed in the whole dataset (n_interactions == 0): 0.785
+   distractor tag count by whether ever reviewed in the dataset: {'size': {False: 388784, True: 106216}, 'mean': {False: 5.48, True: 17.45}, '<lambda_0>': {False: 0.06, True: 0.58}}
+
+== 6. tag-count probe (rank candidates by number of tags)
+   all candidates: {'questions': 5000, 'pool': 100.0, 'ndcg_probe': 0.25, 'ndcg_random_same_pool': 0.045, 'auc': 0.878}
+   only candidates released <= 30 days before the question: {'questions': 3818, 'pool': 8.6, 'ndcg_probe': 0.577, 'ndcg_random_same_pool': 0.483, 'auc': 0.673}
+   same, Kaggle-tagged candidates only: {'questions': 1682, 'pool': 8.4, 'ndcg_probe': 0.573, 'ndcg_random_same_pool': 0.491, 'auc': 0.651}
+   only candidates released > 30 days before: {'questions': 1182, 'pool': 92.5, 'ndcg_probe': 0.248, 'ndcg_random_same_pool': 0.049, 'auc': 0.891}
+   only candidates released 2020 or later: {'questions': 5000, 'pool': 52.3, 'ndcg_probe': 0.275, 'ndcg_random_same_pool': 0.089, 'auc': 0.811}
+
+== 7. Kaggle-tagged games released 2021-2022 (after the 5-tag minimum): share with 20 tags by Steam reviews at crawl
+                 n  median  share20  share_le4
+user_reviews                                  
+10-49         7267    18.0    0.452      0.075
+50-199        2854    20.0    0.554      0.063
+200-999       1636    20.0    0.667      0.039
+1k-9.9k        796    20.0    0.780      0.009
+10k+            98    20.0    0.898      0.000
+
+== 8. cold test: tag-count AUC within release era and tag source (does the gap survive without old games / SteamSpy?)
+   all: {'questions': 5000, 'distractors': 495000, 'auc': 0.878, 'answers_20': 0.89, 'distractors_20': 0.17, 'distractors_le4': 0.48}
+   Kaggle-tagged only: {'questions': 2249, 'distractors': 219944, 'auc': 0.885, 'answers_20': 0.81, 'distractors_20': 0.17, 'distractors_le4': 0.48}
+   released 2021+ (after the 5-tag minimum): {'questions': 5000, 'distractors': 198425, 'auc': 0.773, 'answers_20': 0.89, 'distractors_20': 0.37, 'distractors_le4': 0.23}
+   released 2021+, Kaggle-tagged only: {'questions': 2249, 'distractors': 86406, 'auc': 0.763, 'answers_20': 0.81, 'distractors_20': 0.37, 'distractors_le4': 0.23}
+   released 2022, Kaggle-tagged only: {'questions': 2218, 'distractors': 61176, 'auc': 0.709, 'answers_20': 0.81, 'distractors_20': 0.46, 'distractors_le4': 0.13}
+   distractors by release era: {'<2020': 0.481, '2021+': 0.401, '2020': 0.118}
+   tag source, answers: {'steamspy': 2634, 'kaggle': 2249, 'none': 117} | distractors: {'kaggle': 488876, 'none': 3362, 'steamspy': 2762}
+   distractors with <=4 tags: 0.484 | of these released before 2020: 0.675
+
+== 9. catalogue games released 2021+ with Kaggle tags and <=4 tags (below Steam's 5-tag minimum)
+   n = 973 of 15407 | random sample (mostly add-ons the title-keyword DLC filter missed):
+ app_id                                            title  year  user_reviews  n_tags
+2265850                                          觅长生 原声带  2023            32       1
+2303400   Placid Plastic Duck Simulator - Duck Addiction  2023            48       2
+2278070                                Forts - Elite HUD  2023            14       3
+2062374           Insurgency: Sandstorm - Biker Gear Set  2021            14       2
+2210141  Assassin's Creed® Valhalla - The Siege of Paris  2022            20       3
+1941330                                DCS: MAD Campaign  2022            11       2
+1713900         World of Tanks Blitz - The Plush Matilda  2021            98       3
+1610220 Otaku's Adventure - The World Just Keeps Turning  2022           163       3
+1517217    Zombie Army 4: M1903 Springfield Rifle Bundle  2021            11       3
+1786050         CarX Drift Racing Online - Street Tuners  2021            18       4
+2026850                       THE BUTTON - Golden Button  2023            21       2
+2125390                 One-armed cook: Space and beyond  2022            24       3
+1764061           Forza Horizon 5 1967 Renault 8 Gordini  2021            23       1
+2210140    Assassin's Creed® Valhalla - Dawn of Ragnarök  2022            32       3
+2160020                   Hunt: Showdown – The Concubine  2022           125       3
+   rough add-on title keywords (has false positives): answers 0.001 | distractors 0.201
