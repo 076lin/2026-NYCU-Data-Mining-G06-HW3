@@ -111,7 +111,7 @@ Community tags (e.g., \emph{Co-op}, \emph{Psychological Horror}) seem a natural 
 \emph{Under identical test questions, does using item attributes (Steam tags and genres) make recommendations more accurate than interaction records alone, and how does their role shift for zero-review cold-start releases?}
 
 \paragraph{Contributions.}
-(1) A leak-free, time-split Steam benchmark in which all methods rank 100 difficulty-calibrated shared candidates across warm and cold-start regimes, evaluated with paired bootstrap intervals (\S\ref{sec:task}, \S\ref{sec:setup});
+(1) A time-split Steam benchmark free of interaction leakage (tags: later snapshots, \S\ref{sec:conclusion}) in which all methods rank 100 difficulty-calibrated shared candidates across warm and cold-start regimes, evaluated with paired bootstrap intervals (\S\ref{sec:task}, \S\ref{sec:setup});
 (2) a metadata audit uncovering a severe \emph{blockbuster missing-tag bias}---recovering 841 major titles via SteamSpy cuts untagged test answers from over half to 0.2\% (warm) and 2.3\% (cold start) (\S\ref{sec:processing});
 (3) a fast CPU linear ranker with exact additive explanations, revealing a sharp \emph{regime handover}: crowd momentum dominates mainstream warm hits, whereas niche and cold-start discovery hinges on pairing release-age gating with tag taste matching (\S\ref{sec:results}--\S\ref{sec:analysis}).
 
@@ -254,7 +254,7 @@ Sublinear IDF elevates its defining traits (\emph{Transhumanism} 0.306, \emph{Mo
 \subsection{Baselines}
 \label{sec:proc-base}
 All baselines share the exact same splits, candidate pools, positives, and SteamSpy-completed tag table:
-\textbf{Random} sets the floor; \textbf{MostPop} and \textbf{RecentPop30} mirror all-time and 30-day store charts; \textbf{ItemKNN} (liked-review cosine) and \textbf{LightGCN} \citep{he2020lightgcn} (BPR with other users' dislikes as hard negatives, best on validation) test pure CF; and \textbf{HGB} (ItemKNN + recent counts) plus \textbf{LightGBM} LambdaRank (56 features: multi-window popularity trends, ItemKNN, LightGCN scores, transitions, dislike similarity, user activity) test nonlinear interaction-only ranking.
+\textbf{Random} sets the floor; \textbf{MostPop} and \textbf{RecentPop30} mirror all-time and 30-day store charts; \textbf{ItemKNN} (liked-review cosine) and \textbf{LightGCN} \citep{he2020lightgcn} (BPR with other users' dislikes as hard negatives, best on validation) test pure CF; and \textbf{HGB} (ItemKNN + recent counts) plus \textbf{LightGBM} LambdaRank (its own 56 features, not our ranker's 50/58: multi-window popularity trends, ItemKNN, LightGCN scores, transitions, dislike similarity, user activity) test nonlinear interaction-only ranking.
 In cold start, \textbf{Newest} ranks by release date, \textbf{Tags only} by tag cosine, and \textbf{Newest+tags} by $-\log(1+\text{days since release})+16\cdot\text{tag cosine}$ (weight 16 tuned on validation), alongside \textbf{LightGBM} retrained with release age and/or tag cosine.
 Controlled tag ablations pair \textbf{ItemKNN+tags} vs.\ ItemKNN (warm) and our ranker \emph{without tags} vs.\ full (cold start).
 
@@ -469,7 +469,7 @@ To isolate true personalization from item-level shortcuts, a 50-permutation \tex
 
 \paragraph{Where we win and where we lose.}
 Popularity slices expose a sharp regime crossover (Figure~\ref{fig:slices-pop}).
-On warm \textbf{niche games} (10--99 reviews), chart baselines score 0.000 and our ranker leads every baseline at \textbf{0.410 vs.\ 0.270 for LightGBM} (+0.141 [+0.097, +0.186]); it also leads on fresher warm titles ($\le$90 days: 0.680 vs.\ 0.648, +0.032 [+0.013, +0.052]), whereas LightGBM wins on established hits ($\ge$100 reviews, 96\% of warm questions).
+On warm \textbf{niche games} (10--99 reviews), chart baselines score 0.000 and our ranker leads every baseline at \textbf{0.410 vs.\ 0.270 for LightGBM} (+0.140 [+0.097, +0.186]); it also leads on fresher warm titles ($\le$90 days: 0.680 vs.\ 0.648, +0.032 [+0.013, +0.052]), whereas LightGBM wins on established hits ($\ge$100 reviews, 96\% of warm questions).
 In cold start (Figure~\ref{fig:cold-slices}), our ranker beats Newest on fresh launches ($\le$30 days: 0.770 vs.\ 0.628) and rescues older unreviewed titles ($>$30 days) from near-zero visibility (0.356 vs.\ 0.060, +0.296).
 
 \paragraph{Why.}
@@ -532,12 +532,12 @@ Where interactions are dense, crowd momentum already captures taste: tags add a 
 Where interactions are scarce or absent---and store charts collapse---tags become decisive: our ranker leads all baselines on warm niche gems (0.410 vs.\ 0.270 for LightGBM) and reaches \textbf{0.671 NDCG@10} on zero-review cold-start releases (+0.157 over no tags; +0.159 over release date), driven by pairing release-age gating with tag taste matching (tags without age score only 0.188).
 
 \paragraph{Storefront recommendation.}
-Platforms should adopt a \textbf{two-regime architecture}: reserve heavy momentum tree rankers for mainstream charts, and power \emph{New Releases} and \emph{Hidden Gems} shelves with a linear release-age plus tag-similarity rule---lifting cold-start NDCG@10 by \textbf{31\%} (0.512 to 0.671) on CPU with faithful explanations.
+Platforms should adopt a \textbf{two-regime architecture}: reserve heavy momentum tree rankers for mainstream charts, and power \emph{New Releases} and \emph{Hidden Gems} shelves with a linear release-age plus tag-similarity rule---lifting cold-start NDCG@10 from 0.512 (Newest) to \textbf{0.671} on CPU with additive per-tag explanations, pending a date-valid tag check (Limitation 3).
 
 \paragraph{Limitations.}
 (1) Single retrospective dataset and seed: intervals reflect question sampling, not training randomness.
 (2) Absolute scores depend on 100 $\sqrt{\cdot}$-sampled candidates \citep{krichene2020sampled}, though identical pools ensure fair comparisons.
-(3) Tags come from later snapshots (Kaggle 2023; SteamSpy 2026 for 841 games); static genre tags rarely drift, and any leaked item-level signals (tag counts, reception tags like \emph{Great Soundtrack}) are bounded at +0.052 by our user-shuffle test (\S\ref{sec:results}).
+(3) Tags come from later snapshots (Kaggle 2023; SteamSpy 2026 for 841 games); static genre tags rarely drift, but reception tags (e.g., \emph{Great Soundtrack}) may encode post-query activity; the user-shuffle result (+0.052, \S\ref{sec:results}) isolates item-level signal but does not bound this leakage.
 (4) Final store dates make 314 Early Access cold-start answers appear newer than at query time, yet excluding them widens our lead over Newest to +0.189 [+0.179, +0.198].
 (5) Warm tag ablation was tested on ItemKNN only, not inside our warm ranker or LightGBM.
 (6) Crawl-time cumulative playtime is unusable without leakage.
