@@ -231,7 +231,8 @@ To prevent look-ahead leakage, all counts, co-review matrices, and user profiles
 \label{sec:proc-main}
 
 \paragraph{Step 1: auditing and rescuing blockbuster tag gaps.}
-Steam's 461 tags richly capture mechanics (\emph{Co-op}), genres (\emph{RPG}), and aesthetics (\emph{Pixel Graphics}).
+Steam tags are store-page labels ($\le$20 per game) set by developers before launch and later reinforced by players.
+Nearly all 461 describe fixed content---mechanics (\emph{Co-op}), genres (\emph{RPG}), aesthetics (\emph{Pixel Graphics}); only 9 judge reception (e.g., \emph{Great Soundtrack}, \emph{Classic}), 1.4\% of assignments, accrued mostly by hits (45\% of 10k+-review warm answers vs.\ 8\% of niche ones) and only 0.6\% of tags on cold-start answers.
 Auditing the raw Kaggle dump, however, exposed a severe blind spot: the 969 untagged games are disproportionately \emph{major hits} (e.g., \emph{Team Fortress~2}, \emph{Cyberpunk~2077}, \emph{Stray}) carrying roughly half of all reviews.
 Left unaddressed, 51\% of warm and 55\% of cold-start test answers would carry empty tag vectors---against $\sim$1\% of cold-start candidates---fatally biasing attribute evaluation.
 Recovering 841 titles via the public SteamSpy API (128 remain untagged) cuts untagged test answers to \textbf{0.2\%} (warm) and \textbf{2.3\%} (cold).
@@ -537,7 +538,7 @@ Platforms should adopt a \textbf{two-regime architecture}: reserve heavy momentu
 \paragraph{Limitations.}
 (1) Single retrospective dataset and seed: intervals reflect question sampling, not training randomness.
 (2) Absolute scores depend on 100 $\sqrt{\cdot}$-sampled candidates \citep{krichene2020sampled}, though identical pools ensure fair comparisons.
-(3) Tags come from later snapshots (Kaggle 2023; SteamSpy 2026 for 841 games); static genre tags rarely drift, but reception tags (e.g., \emph{Great Soundtrack}) may encode post-query activity; the user-shuffle result (+0.052, \S\ref{sec:results}) isolates item-level signal but does not bound this leakage.
+(3) Tags come from later snapshots (Kaggle 2023; SteamSpy 2026 for 841 games); the 9 reception tags (\S\ref{sec:proc-main}) may encode post-query activity, which the user-shuffle test (+0.052) does not bound.
 (4) Final store dates make 314 Early Access cold-start answers appear newer than at query time, yet excluding them widens our lead over Newest to +0.189 [+0.179, +0.198].
 (5) Warm tag ablation was tested on ItemKNN only, not inside our warm ranker or LightGBM.
 (6) Crawl-time cumulative playtime is unusable without leakage.
