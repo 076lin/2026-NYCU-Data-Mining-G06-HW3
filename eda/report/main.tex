@@ -1,8 +1,11 @@
 \documentclass[11pt]{article}
 
 \newif\ifanonymous
-\anonymousfalse  % 正式版
-%\anonymoustrue  % 匿名版
+\ifdefined\forceanon
+  \anonymoustrue   % 匿名版
+\else
+  \anonymousfalse  % 正式版
+\fi
 
 \ifanonymous
     \usepackage[review]{acl}
@@ -26,6 +29,7 @@
 \usepackage{subcaption}
 \usepackage{tabularx}
 \usepackage{xurl}
+\usepackage{enumitem}
 % \usepackage[hidelinks]{hyperref}
 
 \usepackage{amsmath}
@@ -90,8 +94,8 @@
 On Steam---a US\$17.7B marketplace with over 19,000 annual releases---storefront charts concentrate attention on blockbusters while leaving nearly half of new titles invisible, creating a costly discovery bottleneck.
 To unlock this long-tail catalog, we build a CPU-only logistic recommender for active players ($\ge$10 positive reviews) and test when Steam tags and genres outperform interaction history alone.
 Ranking 100 shared candidates per question across a time-split 41M-review benchmark, we uncover two complementary regimes.
-On warm games, tags add only +0.004 NDCG@10 in a controlled test, yet our ranker beats recent popularity by +0.181 and leads all baselines on niche titles (0.410 vs.\ 0.270 for LightGBM).
-On zero-review cold-start releases, release age gates recency while tags personalize order: our ranker reaches 0.671 NDCG@10 (+0.157 over no tags; +0.159 over release date), whereas tags without age trail release date, offering storefronts a fast, explainable engine for new-release discovery.
+On warm games, interaction-only LightGBM leads overall (0.475 vs.\ our 0.393) and tags add nothing on 10k+-review hits (+0.005 in our ranker; +0.004 on ItemKNN), yet tags lift our ranker above all baselines on niche titles (0.410 vs.\ 0.270 for LightGBM).
+On zero-review cold-start releases, release age gates recency while tags personalize order: our ranker reaches 0.671 NDCG@10 (+0.157 over no tags; +0.159 over release date), offering storefronts a fast, explainable engine for new-release discovery.
 \end{abstract}
 
 %=====================================================================
@@ -111,7 +115,7 @@ Community tags (e.g., \emph{Co-op}, \emph{Psychological Horror}) seem a natural 
 \emph{Under identical test questions, does using item attributes (Steam tags and genres) make recommendations more accurate than interaction records alone, and how does their role shift for zero-review cold-start releases?}
 
 \paragraph{Contributions.}
-(1) A time-split Steam benchmark free of interaction leakage (tags: later snapshots, \S\ref{sec:conclusion}) in which all methods rank 100 difficulty-calibrated shared candidates across warm and cold-start regimes, evaluated with paired bootstrap intervals (\S\ref{sec:task}, \S\ref{sec:setup});
+(1) A time-split Steam benchmark with strictly pre-$t$ interactions and leakage-bounded static tag metadata (\S\ref{sec:task}, \S\ref{sec:results}), where all methods rank 100 difficulty-calibrated shared candidates across warm and cold-start regimes with paired bootstrap intervals (\S\ref{sec:setup});
 (2) a metadata audit uncovering a severe \emph{blockbuster missing-tag bias}---recovering 841 major titles via SteamSpy cuts untagged test answers from over half to 0.2\% (warm) and 2.3\% (cold start) (\S\ref{sec:processing});
 (3) a fast CPU linear ranker with exact additive explanations, revealing a sharp \emph{regime handover}: crowd momentum dominates mainstream warm hits, whereas niche and cold-start discovery hinges on pairing release-age gating with tag taste matching (\S\ref{sec:results}--\S\ref{sec:analysis}).
 
@@ -143,7 +147,7 @@ We model next-game recommendation for Steam players (\emph{users}) over standalo
 Each review records a dated binary judgment; since Steam permits one review per user--game pair, we recommend only unreviewed titles.
 A \emph{recommended} label defines a \textbf{positive}; \emph{not recommended} denotes a played-but-disliked title (an explicit wrong answer), while unreviewed games are unobserved rather than negative.
 At query time $t$, given a player's pre-$t$ reviews and candidate metadata, the model outputs a top-10 ranked list.
-\textbf{Causality rule:} all features, statistics, and weights use strictly pre-$t$ data.
+\textbf{Causality rule:} interaction features, counts, and weights use strictly pre-$t$ reviews; static store tags are bounded for snapshot timing (\S\ref{sec:proc-main}, \S\ref{sec:results}).
 
 \subsection{Data}
 \label{sec:data}
@@ -154,7 +158,7 @@ We use the public Kaggle \emph{Game Recommendations on Steam} dump \citep{kozyri
 \paragraph{Audit-driven cleaning.}
 Five safeguards remove catalog noise and temporal leaks (Table~\ref{tab:stats}):
 (1) dropping sparse pre-2014 reviews (93--97\% positive);
-(2) removing 839 software titles (top-2 tags) and 4,102 add-ons (title keywords: DLC, Soundtrack, OST, Season Pass, Expansion, Upgrade, Pack), leaving 45,970 standalone games;
+(2) removing 839 software titles (top-2 tags) and 4,102 add-ons (39 overlap, 4,902 dropped; title keywords: DLC, Soundtrack, OST, Season Pass, Expansion, Upgrade, Pack), leaving 45,970 standalone games;
 (3) keeping the latest review across 21 duplicate (user, game) pairs;
 (4) setting each game's \emph{first available date} to the earlier of its release date and first review for 3,816 Early Access titles; and
 (5) discarding playtime, as \texttt{hours} records cumulative crawl-time totals---35.2\% of release-day reviews already exceed 24 hours, leaking future play.
@@ -187,7 +191,7 @@ Sparsity & 99.991\% & 99.994\% & 99.995\% & 99.992\% \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\columnwidth]{03_long_tail.png}
+\includegraphics[width=0.75\columnwidth]{03_long_tail.png}
 \caption{Cumulative share of reviews (\%) versus the share of games (\%), most-reviewed first. The top 1\% of games receive 55.5\% of the reviews.}
 \label{fig:longtail}
 \end{figure}
@@ -225,24 +229,24 @@ Test cold & 5,000 & 637 & 17 & 0.099 & 0.099 \\
 \label{sec:processing}
 %=====================================================================
 
-To prevent look-ahead leakage, all counts, co-review matrices, and user profiles are recomputed strictly before each split cutoff (2022-01-01 for validation; 2022-07-01 for test).
+To prevent look-ahead leakage, all counts, co-review matrices, and user profiles are recomputed strictly before each cutoff (2022-01-01 / 07-01).
 
 \subsection{Main Method: Tag Features}
 \label{sec:proc-main}
 
 \paragraph{Step 1: auditing and rescuing blockbuster tag gaps.}
-Steam tags are store-page labels ($\le$20 per game) set by developers before launch and later reinforced by players.
-Nearly all 461 describe fixed content---mechanics (\emph{Co-op}), genres (\emph{RPG}), aesthetics (\emph{Pixel Graphics}); only 9 judge reception (e.g., \emph{Great Soundtrack}, \emph{Classic}), 1.4\% of assignments, accrued mostly by hits (45\% of 10k+-review warm answers vs.\ 8\% of niche ones) and only 0.6\% of tags on cold-start answers.
+Steam tags ($\le$20 displayed) require $\ge$5 developer labels before launch, later reinforced by players.
+Nearly all 461 describe fixed content---mechanics (\emph{Co-op}), genres (\emph{RPG}), aesthetics (\emph{Pixel Graphics}); only 9 judge post-launch reception (e.g., \emph{Great Soundtrack}, \emph{Classic}; 1.4\% of assignments), accrued mostly by hits (45\% of 10k+-review warm answers vs.\ 8\% of niche ones) and rare on cold-start answers (0.6\% of tags).
 Auditing the raw Kaggle dump, however, exposed a severe blind spot: the 969 untagged games are disproportionately \emph{major hits} (e.g., \emph{Team Fortress~2}, \emph{Cyberpunk~2077}, \emph{Stray}) carrying roughly half of all reviews.
 Left unaddressed, 51\% of warm and 55\% of cold-start test answers would carry empty tag vectors---against $\sim$1\% of cold-start candidates---fatally biasing attribute evaluation.
-Recovering 841 titles via the public SteamSpy API (128 remain untagged) cuts untagged test answers to \textbf{0.2\%} (warm) and \textbf{2.3\%} (cold).
+Recovering 841 titles via SteamSpy (128 remain untagged) cuts untagged test answers to \textbf{0.2\%} warm and \textbf{2.3\%} cold.
 
 \paragraph{Step 2: specificity-weighted tag vectors.}
 Each game is encoded as an L2-normalized binary vector over the 461 tags, weighted by sublinear IDF:
 \begin{equation}
   w_{t} = \sqrt{\log\left(1+\frac{N}{N_t}\right)},
 \end{equation}
-where $N=50{,}872$ products and $N_t$ carries tag $t$, elevating diagnostic micro-genres over ubiquitous labels while damping ultra-rare noise.
+where $N=50{,}872$ store products and $N_t$ carries tag $t$ (recomputing IDF over the 45,970 cleaned games shifts cold-start NDCG@10 by $-$0.0006), elevating diagnostic micro-genres over ubiquitous labels while damping ultra-rare noise.
 Only binary tag identity is used; crawl-wide tag vote counts and review totals are excluded to prevent leakage.
 
 \paragraph{Step 3: polarity- and recency-aware taste matching.}
@@ -257,7 +261,7 @@ Sublinear IDF elevates its defining traits (\emph{Transhumanism} 0.306, \emph{Mo
 All baselines share the exact same splits, candidate pools, positives, and SteamSpy-completed tag table:
 \textbf{Random} sets the floor; \textbf{MostPop} and \textbf{RecentPop30} mirror all-time and 30-day store charts; \textbf{ItemKNN} (liked-review cosine) and \textbf{LightGCN} \citep{he2020lightgcn} (BPR with other users' dislikes as hard negatives, best on validation) test pure CF; and \textbf{HGB} (ItemKNN + recent counts) plus \textbf{LightGBM} LambdaRank (its own 56 features, not our ranker's 50/58: multi-window popularity trends, ItemKNN, LightGCN scores, transitions, dislike similarity, user activity) test nonlinear interaction-only ranking.
 In cold start, \textbf{Newest} ranks by release date, \textbf{Tags only} by tag cosine, and \textbf{Newest+tags} by $-\log(1+\text{days since release})+16\cdot\text{tag cosine}$ (weight 16 tuned on validation), alongside \textbf{LightGBM} retrained with release age and/or tag cosine.
-Controlled tag ablations pair \textbf{ItemKNN+tags} vs.\ ItemKNN (warm) and our ranker \emph{without tags} vs.\ full (cold start).
+Controlled ablations pair \textbf{ItemKNN+tags} vs.\ ItemKNN and our ranker \emph{without} vs.\ \emph{with} tags across both warm and cold start.
 
 %=====================================================================
 \section{Method}
@@ -309,7 +313,7 @@ The \emph{without tags} ablation drops all tag and genre features.
 To mirror deployment and prevent test-set tuning, all learned rankers are tuned and fit strictly on validation questions (HGB additionally trains on pre-cutoff 2021 H2 questions, still prior to test), refit on full validation, and evaluated once on the held-out test set (seed 2026, random tie-breaking).
 Pairwise NDCG@10 gaps are tested with 1,000-resample paired bootstrap 95\% confidence intervals over questions.
 Three complementary metrics reflect player decision-making: \textbf{HR@10} checks whether the chosen game reaches the 10-slot shelf, \textbf{NDCG@10} (primary) rewards placing it near the top where player attention concentrates, and \textbf{MRR} captures ranking depth across all 100 candidates.
-No method uses a language model, eliminating pretraining memorization of post-cutoff hits.
+No method uses an LLM, ruling out pretraining memorization of post-cutoff hits.
 
 %=====================================================================
 \section{Results}
@@ -333,6 +337,7 @@ ItemKNN+tags & \checkmark & 0.487 & 0.268 & 0.224 \\
 LightGCN & & 0.563 & 0.315 & 0.259 \\
 HGB (interactions) & & 0.656 & 0.408 & 0.348 \\
 LightGBM (interactions) & & \textbf{0.736} & \textbf{0.475} & \textbf{0.407} \\
+Ours without tags & & 0.600 & 0.366 & 0.313 \\
 \textbf{Ours} & \checkmark & 0.632 & 0.393 & 0.337 \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Cold start (5,000 test questions)}} \\
@@ -354,21 +359,24 @@ Ours without tags & & 0.796 & 0.514 & 0.437 \\
 
 \paragraph{Warm: crowd momentum saturates tag signals.}
 Table~\ref{tab:main} highlights a clear regime split.
-On warm questions, our ranker decisively beats chart baselines (+0.264 [+0.257, +0.273] over MostPop; +0.181 [+0.174, +0.189] over RecentPop30) and pure CF (ItemKNN, LightGCN), while nonlinear interaction-only LightGBM leads overall by +0.082 [+0.076, +0.088].
-Crucially, adding tags to ItemKNN yields a statistically non-zero yet practically negligible +0.004 [+0.003, +0.006] NDCG@10: once rich co-review history exists, explicit tags are largely redundant.
+On warm questions, nonlinear interaction-only LightGBM leads overall at \textbf{0.475} (+0.082 [+0.076, +0.088] over our 0.393), while our ranker beats chart baselines (+0.264 [+0.257, +0.273] over MostPop; +0.181 [+0.174, +0.189] over RecentPop30) and pure CF.
+Inside our warm ranker, tags add +0.026 [+0.022, +0.031] over \emph{Ours without tags} (0.366), entirely below 10k reviews (+0.051--+0.061): on 10k+-review hits (55.8\% of warm questions), tags add a statistically zero \textbf{+0.005} [$-$0.001, +0.010], matching ItemKNN+tags (+0.004 [+0.003, +0.006])---with rich co-review history, explicit tags add little.
 
 \paragraph{Cold start: recency gating and tag matching work in synergy.}
 Where review history vanishes, CF collapses to chance (MostPop 0.045) and our ranker leads all methods at \textbf{0.671 NDCG@10} (0.892 HR@10): +0.159 [+0.150, +0.169] over Newest, +0.157 [+0.148, +0.166] over itself without tags (0.514), and +0.077 [+0.069, +0.086] over LightGBM+age+tags.
-Its statistical tie with closed-form Newest+tags (+0.005 [$-$0.002, +0.012]) proves that \emph{combining release age with tag similarity---not model complexity---drives cold-start quality}.
-Neither signal works alone: without release age, Tags only (0.340) and LightGBM+tags (0.188; age carries 86\% of split gain) fall far below Newest (0.512).
-To isolate true personalization from item-level shortcuts, a 50-permutation \textbf{user-shuffle test} swaps player profiles and refits each time: shuffled profiles score 0.564 (0.559--0.568, +0.052 [+0.044, +0.059] over Newest), proving genuine taste matching adds \textbf{+0.107} [+0.100, +0.115], above all 50 shuffles.
+Tying closed-form Newest+tags (+0.005 [$-$0.002, +0.012]) proves that \emph{pairing release age with tag similarity---not model complexity---drives cold-start quality}; without age, Tags only (0.340) and LightGBM+tags (0.188; age carries 86\% of split gain) trail Newest (0.512).
+Four checks bound post-query tag leakage:
+(i) a 50-run \textbf{user-shuffle test} (swapping profiles and refitting) absorbs user-independent item shortcuts (tag count, backfill source, ``popular'' labels) at 0.564 (0.559--0.568, +0.052 [+0.044, +0.059] over Newest), proving per-user taste matching adds \textbf{+0.107} [+0.100, +0.115] ($p\!=\!1/51$);
+(ii) dropping all 9 reception tags yields \textbf{0.669} ($-$0.002 [$-$0.004, $-$0.001]);
+(iii) top-5 non-reception tags alone (Steam's pre-launch minimum) reach \textbf{0.641} (+0.127 [+0.118, +0.136] over no tags); and
+(iv) the 2,249 original Kaggle-tagged answers (no 2026 SteamSpy) still gain \textbf{+0.137} [+0.124, +0.149] (0.634 vs.\ 0.497).
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
   width=\columnwidth,
-  height=4.4cm,
+  height=3.8cm,
   ymin=0, ymax=0.82,
   xmin=-0.38, xmax=4.35,
   xtick={0,1,2,3,4},
@@ -430,7 +438,7 @@ To isolate true personalization from item-level shortcuts, a 50-permutation \tex
   ybar,
   bar width=6pt,
   width=\columnwidth,
-  height=4.5cm,
+  height=3.9cm,
   enlarge x limits=0.18,
   ymin=0, ymax=1.10,
   xtick={0,1,2,3},
@@ -474,10 +482,10 @@ On warm \textbf{niche games} (10--99 reviews), chart baselines score 0.000 and o
 In cold start (Figure~\ref{fig:cold-slices}), our ranker beats Newest on fresh launches ($\le$30 days: 0.770 vs.\ 0.628) and rescues older unreviewed titles ($>$30 days) from near-zero visibility (0.356 vs.\ 0.060, +0.296).
 
 \paragraph{Why.}
-\textbf{R1}: Tag similarity surfaces niche gems matching personal taste before enough reviews accumulate for popularity or CF to register (case W1, \S\ref{sec:analysis}).
+\textbf{R1}: Tag similarity surfaces niche gems (+0.056 [+0.034, +0.077] over \emph{Ours without tags} on 10--99 review answers, 0.354$\to$0.410) before enough reviews accumulate for popularity or CF to register (case W1, \S\ref{sec:analysis}).
 \textbf{R2}: In cold start, release age gates the new-release pool while tags personalize order---and rescue older unreviewed titles once recency fades (C1).
 \textbf{R3}: Untagged items get zero tag similarity, penalizing the 117 untagged cold-start answers (0.308 vs.\ 0.851 without tags; C2).
-\textbf{R4}: On popular warm answers, short-term crowd momentum outweighs static tags: on warm questions (96.5\% of answers have $\ge$100 reviews), ablating the 16 popularity-trend features from LightGBM costs $-$0.076 [$-$0.081, $-$0.071] NDCG@10 (W2).
+\textbf{R4}: On popular warm answers, short-term crowd momentum outweighs static tags: on warm questions (96.5\% of answers have $\ge$100 reviews), ablating the 16 popularity-trend features from LightGBM costs $-$0.076 [$-$0.081, $-$0.071] (W2).
 
 %=====================================================================
 \section{Analysis}
@@ -506,7 +514,7 @@ C2 (R3) & CounterSide & 21 & Newest \textbf{3} & w/o tags \textbf{3} \\
 \paragraph{Cost and deployment trade-off.}
 Our CPU pipeline (20,000$\times$100 candidate features, 5-fold validation, refit, test) finishes in \textbf{359\,s} (warm) and \textbf{30.5\,s} (cold), costing 100 dot products per query.
 LightGBM's pipeline takes $\sim$4\,h on a GPU machine (3\,h\,20\,min for LightGCN/MF, which adds +0.020 NDCG@10).
-LightGBM's +0.082 warm lead justifies periodic batch jobs on high-traffic charts, whereas our linear ranker is orders of magnitude cheaper \emph{and} +0.077 more accurate on cold-start releases.
+LightGBM's +0.082 warm lead justifies periodic batch jobs on high-traffic charts, whereas our linear ranker is orders of magnitude cheaper \emph{and} +0.077 higher on cold start.
 
 \paragraph{Faithful explanations.}
 No method generates free-text rationales, which can hallucinate unverified traits.
@@ -529,24 +537,23 @@ The immediate fix is a \textbf{missing-tag back-off}: imputing the player's mean
 
 \paragraph{Answer.}
 Item attributes and interactions govern \emph{complementary regimes}.
-Where interactions are dense, crowd momentum already captures taste: tags add a negligible +0.004 NDCG@10 to ItemKNN, and interaction-only LightGBM leads warm ranking overall (0.475).
-Where interactions are scarce or absent---and store charts collapse---tags become decisive: our ranker leads all baselines on warm niche gems (0.410 vs.\ 0.270 for LightGBM) and reaches \textbf{0.671 NDCG@10} on zero-review cold-start releases (+0.157 over no tags; +0.159 over release date), driven by pairing release-age gating with tag taste matching (tags without age score only 0.188).
+Where interactions are dense, crowd momentum already captures taste: tags add a statistically zero +0.005 on 10k+-review hits in our ranker (+0.026 overall; +0.004 on ItemKNN), and interaction-only LightGBM leads warm ranking overall (0.475).
+Where interactions are scarce or absent---and store charts collapse---tags become decisive: our ranker leads all baselines on warm niche gems (0.410 vs.\ 0.270 for LightGBM) and reaches \textbf{0.671 NDCG@10} on zero-review cold-start releases (+0.157 over no tags; +0.159 over release date), driven by pairing release-age gating with tag matching (LightGBM+tags without age: 0.188).
 
 \paragraph{Storefront recommendation.}
-Platforms should adopt a \textbf{two-regime architecture}: reserve heavy momentum tree rankers for mainstream charts, and power \emph{New Releases} and \emph{Hidden Gems} shelves with a linear release-age plus tag-similarity rule---lifting cold-start NDCG@10 from 0.512 (Newest) to \textbf{0.671} on CPU with additive per-tag explanations, pending a date-valid tag check (Limitation 3).
+Platforms should adopt a \textbf{two-regime architecture}: reserve momentum tree rankers for mainstream charts, and power \emph{New Releases} and \emph{Hidden Gems} shelves with a linear release-age plus tag-similarity rule---lifting cold-start NDCG@10 from 0.512 to \textbf{0.671} (0.669 w/o reception tags) on CPU with additive explanations.
 
 \paragraph{Limitations.}
-(1) Single retrospective dataset and seed: intervals reflect question sampling, not training randomness.
-(2) Absolute scores depend on 100 $\sqrt{\cdot}$-sampled candidates \citep{krichene2020sampled}, though identical pools ensure fair comparisons.
-(3) Tags come from later snapshots (Kaggle 2023; SteamSpy 2026 for 841 games); the 9 reception tags (\S\ref{sec:proc-main}) may encode post-query activity, which the user-shuffle test (+0.052) does not bound.
-(4) Final store dates make 314 Early Access cold-start answers appear newer than at query time, yet excluding them widens our lead over Newest to +0.189 [+0.179, +0.198].
-(5) Warm tag ablation was tested on ItemKNN only, not inside our warm ranker or LightGBM.
-(6) Crawl-time cumulative playtime is unusable without leakage.
-(7) LightGCN used a 310k-user subset, and runtimes span unaligned hardware.
-(8) Scope covers users with $\ge$10 positive reviews, excludes 1--9 review titles, and keyword filtering leaves minor add-on residue.
+(1) One retrospective dataset and seed; intervals reflect question sampling only.
+(2) Absolute scores depend on 100 $\sqrt{\cdot}$-sampled candidates \citep{krichene2020sampled}.
+(3) Tags come from later snapshots (Kaggle 2023; SteamSpy 2026 for 841 hits); the four checks in \S\ref{sec:results} bound this drift.
+(4) Final store dates make 314 Early Access cold-start answers look newer, yet excluding them widens our lead over Newest to +0.189 [+0.179, +0.198].
+(5) Tags were not added to warm LightGBM.
+(6) LightGCN used a 310k-user subset, and runtimes span unaligned hardware.
+(7) Keyword filtering leaves minor DLC residue.
 
 \paragraph{Next experiment.}
-Add tag features and missing-tag back-off to warm LightGBM (and ablate tags in our warm ranker) across multiple seeds to test if one hybrid model leads every regime.
+Add tag features and missing-tag back-off to warm LightGBM across seeds to test if one hybrid model leads all regimes.
 
 
  \ifanonymous
@@ -554,25 +561,21 @@ Add tag features and missing-tag back-off to warm LightGBM (and ablate tags in o
 \else
 
     \section*{Contributions of Each Member}
-
-    \begin{itemize}
-    \setlength{\itemsep}{0em}
-    \setlength{\parsep}{0em}
-    \item \mbox{林程亮(112550125):} wrote \S\ref{sec:task}
-    \item \mbox{林庠安(315551119):} EDA \& Data Preprocessing
-    \item \mbox{林景玄(315551127):} Logistic Regression
-    \item \mbox{郭佳翰(315551137):} LightGCN
-    \item \mbox{林李奕(315553025):} ItemKNN
-    \item \mbox{王裕昕(315554006):} EDA \& Data Preprocessing
-    \item \mbox{顏丞硯(315554021):} Slide
-    \item \mbox{林群佑(315554038):} coordination; wrote \S\ref{sec:related}
+    \begin{itemize}[leftmargin=*, itemsep=0pt, parsep=0pt, topsep=2pt]
+    \item \mbox{林程亮 (112550125):} wrote \S\ref{sec:task}
+    \item \mbox{林庠安 (315551119):} EDA \& Preprocessing
+    \item \mbox{林景玄 (315551127):} Logistic Regression
+    \item \mbox{郭佳翰 (315551137):} LightGCN
+    \item \mbox{林李奕 (315553025):} ItemKNN
+    \item \mbox{王裕昕 (315554006):} EDA \& Preprocessing
+    \item \mbox{顏丞硯 (315554021):} Slide
+    \item \mbox{林群佑 (315554038):} coordination, wrote \S\ref{sec:related}
     \end{itemize}
-
  \fi
 
- \noindent
+ \medskip\noindent
 \textbf{AI usage:}
-Opus 5.5 was used to organize experiment outputs, compute slice metrics and paired bootstrap intervals from the saved per-question ranks, and edit the report text. The task definition, model and experiment design, and all conclusions were decided by the team members, and all reported numbers were verified against the saved result files.
+Opus 5.5 and Gemini 4 Carbon assisted with evaluation/ablation scripts, bootstrap intervals, and text editing; all designs, conclusions, and numbers were decided and verified by the team.
 
 \clearpage
 % \bibliographystyle{acl_natbib}
