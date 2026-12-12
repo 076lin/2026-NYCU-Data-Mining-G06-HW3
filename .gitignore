@@ -29,3 +29,8 @@ __MACOSX/
 .Rhistory
 __pycache__/
 .venv/
+
+# ---- report: only the compiled PDFs are published ----
+eda/report/*
+!eda/report/G06_HW3_report.pdf
+!eda/report/G06_HW3_report_anonymous.pdf

@@ -6,7 +6,7 @@
 - **cold 考題**：答案與候選在歷史期沒有任何評論，也就是新遊戲（valid/test 各 5,000 題）
 - 指標：HR@10、NDCG@10、MRR；兩個方法的差距用配對 bootstrap（1,000 次）算 95% CI
 
-報告：[`eda/report/G06_HW3_report.pdf`](eda/report/G06_HW3_report.pdf)（LaTeX 原始檔 `eda/report/main.tex`）
+報告：[`eda/report/G06_HW3_report.pdf`](eda/report/G06_HW3_report.pdf)
 
 ## 主要結果（test，NDCG@10）
 
