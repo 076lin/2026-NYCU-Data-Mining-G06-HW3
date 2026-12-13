@@ -30,7 +30,8 @@ __MACOSX/
 __pycache__/
 .venv/
 
-# ---- report: only the compiled PDFs are published ----
+# ---- report: only the compiled PDFs and the slides are published ----
 eda/report/*
 !eda/report/G06_HW3_report.pdf
 !eda/report/G06_HW3_report_anonymous.pdf
+!eda/report/G06_HW3_presentation.pdf

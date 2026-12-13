@@ -6,7 +6,8 @@
 - **cold 考題**：答案與候選在歷史期沒有任何評論，也就是新遊戲（valid/test 各 5,000 題）
 - 指標：HR@10、NDCG@10、MRR；兩個方法的差距用配對 bootstrap（1,000 次）算 95% CI
 
-報告：[`eda/report/G06_HW3_report.pdf`](eda/report/G06_HW3_report.pdf)
+- 報告：[`eda/report/G06_HW3_report.pdf`](eda/report/G06_HW3_report.pdf)（匿名版：[`G06_HW3_report_anonymous.pdf`](eda/report/G06_HW3_report_anonymous.pdf)）
+- 簡報：[`eda/report/G06_HW3_presentation.pdf`](eda/report/G06_HW3_presentation.pdf)（2026-12-15 課堂報告用）
 
 ## 主要結果（test，NDCG@10）
 
@@ -34,7 +35,8 @@
 | `lightGCN/` | A 組：LightGCN／MF、LightGBM 重排（warm + cold） |
 | `steam_hw3_eda_new/` | B 組：ItemKNN、HistGradientBoosting 重排、標籤來源對照、cold 上架日＋標籤 |
 | `logistic_warm/`、`logistic_cold/` | C 組：Logistic Regression 重排 |
-| `summary/` | 報告用統計、切片分析、配對 CI、案例（只讀各組已存的逐題名次，不重訓） |
+| `summary/` | 報告用統計、切片分析、配對 CI、案例（只讀各組已存的逐題名次，不重訓），以及標籤洩漏上界、warm 標籤消融 |
+| `eda/report/` | 報告 PDF（署名版、匿名版）與簡報 PDF；LaTeX 原始檔不上傳 |
 
 各組的 `results*/` 都附上已跑好的結果（指標、鎖定設定、逐題名次），不重跑也能檢查報告裡的數字。
 
@@ -131,6 +133,13 @@ python summary/report_stats.py eda          # 報告中的資料統計 → summa
 python summary/slices.py .                  # warm/cold 切片與配對 CI → summary/slices/
 python summary/cases.py .                   # 案例 → summary/slices/cases.txt
 python summary/tag_count_check.py .         # 「候選標籤數」捷徑的來源檢查
+```
+
+下面兩支會重新訓練 Logistic（C 組），需要 `eda/archive/` 的原始資料：
+
+```bash
+python summary/tag_leakage_bounds.py        # cold：拿掉 9 個口碑標籤、只用 Kaggle 原始標籤 → summary/slices/tag_leakage_bounds.json
+python summary/warm_tag_ablation.py         # warm：Ours vs. 不用標籤、IDF 改用 45,970 款的檢查 → summary/slices/warm_tag_ablation.json
 ```
 
 ### 7. 多種子重訓（10 個 seed）
