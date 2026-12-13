@@ -1,0 +1,185 @@
+{
+  "warm_full_n_features": 50,
+  "warm_without_tags_n_features": 33,
+  "dropped_features": [
+    "mean_positive_tag_cosine",
+    "max_positive_tag_cosine",
+    "recent_3_tag_cosine",
+    "decayed_tag_cosine",
+    "max_negative_tag_cosine",
+    "positive_minus_negative_tag_cosine",
+    "genre_action",
+    "genre_adventure",
+    "genre_casual",
+    "genre_indie",
+    "genre_rpg",
+    "genre_simulation",
+    "genre_strategy",
+    "genre_sports",
+    "genre_racing",
+    "genre_early_access",
+    "recent_genre_match"
+  ],
+  "warm_val_oof": {
+    "full": {
+      "HR@10": 0.6312,
+      "NDCG@10": 0.3969,
+      "MRR": 0.3426,
+      "NDCG@10_exact": 0.3969333731914461
+    },
+    "without_tags": {
+      "HR@10": 0.5977,
+      "NDCG@10": 0.3658,
+      "MRR": 0.3137,
+      "NDCG@10_exact": 0.36579892820938115
+    },
+    "without_tags_penalty_tuning": {
+      "1e-05": 0.3658,
+      "0.0001": 0.36168,
+      "0.001": 0.33816,
+      "0.01": 0.3345
+    }
+  },
+  "warm_test_overall": {
+    "full": {
+      "HR@10": 0.6318,
+      "NDCG@10": 0.3927,
+      "MRR": 0.3369,
+      "NDCG@10_exact": 0.39272640177483925
+    },
+    "without_tags": {
+      "HR@10": 0.6001,
+      "NDCG@10": 0.3663,
+      "MRR": 0.3134,
+      "NDCG@10_exact": 0.3662630659845865
+    },
+    "without_tags_retuned": {
+      "HR@10": 0.6001,
+      "NDCG@10": 0.3663,
+      "MRR": 0.3134,
+      "NDCG@10_exact": 0.3662630659845865
+    },
+    "best_penalty_notag": 1e-05,
+    "full_minus_without_tags": {
+      "delta": 0.0265,
+      "ci_low": 0.0224,
+      "ci_high": 0.0306,
+      "delta_exact": 0.026463335790252666
+    },
+    "full_minus_without_tags_retuned": {
+      "delta": 0.0265,
+      "ci_low": 0.0224,
+      "ci_high": 0.0306,
+      "delta_exact": 0.026463335790252666
+    }
+  },
+  "warm_test_by_popularity_slice": {
+    "10-99_niche": {
+      "n": 346,
+      "full": {
+        "HR@10": 0.5723,
+        "NDCG@10": 0.4103,
+        "MRR": 0.3757,
+        "NDCG@10_exact": 0.41034794500538274
+      },
+      "without_tags": {
+        "HR@10": 0.5289,
+        "NDCG@10": 0.354,
+        "MRR": 0.3133,
+        "NDCG@10_exact": 0.3540382345052312
+      },
+      "full_minus_without_tags": {
+        "delta": 0.0563,
+        "ci_low": 0.0341,
+        "ci_high": 0.0774,
+        "delta_exact": 0.05630971050015158
+      }
+    },
+    "100-999": {
+      "n": 1095,
+      "full": {
+        "HR@10": 0.4438,
+        "NDCG@10": 0.2679,
+        "MRR": 0.2368,
+        "NDCG@10_exact": 0.267897728210879
+      },
+      "without_tags": {
+        "HR@10": 0.3598,
+        "NDCG@10": 0.2072,
+        "MRR": 0.1864,
+        "NDCG@10_exact": 0.20722882301245205
+      },
+      "full_minus_without_tags": {
+        "delta": 0.0607,
+        "ci_low": 0.0501,
+        "ci_high": 0.0718,
+        "delta_exact": 0.06066890519842691
+      }
+    },
+    "1k-9.9k": {
+      "n": 2982,
+      "full": {
+        "HR@10": 0.5359,
+        "NDCG@10": 0.3399,
+        "MRR": 0.3011,
+        "NDCG@10_exact": 0.33988083352123316
+      },
+      "without_tags": {
+        "HR@10": 0.4618,
+        "NDCG@10": 0.2889,
+        "MRR": 0.2597,
+        "NDCG@10_exact": 0.2888608329207916
+      },
+      "full_minus_without_tags": {
+        "delta": 0.051,
+        "ci_low": 0.0444,
+        "ci_high": 0.0577,
+        "delta_exact": 0.05102000060044155
+      }
+    },
+    "10k+_hits": {
+      "n": 5577,
+      "full": {
+        "HR@10": 0.7237,
+        "NDCG@10": 0.4444,
+        "MRR": 0.3733,
+        "NDCG@10_exact": 0.444398596167348
+      },
+      "without_tags": {
+        "HR@10": 0.7257,
+        "NDCG@10": 0.4396,
+        "MRR": 0.367,
+        "NDCG@10_exact": 0.4396332913284239
+      },
+      "full_minus_without_tags": {
+        "delta": 0.0048,
+        "ci_low": -0.001,
+        "ci_high": 0.0102,
+        "delta_exact": 0.004765304838924148
+      }
+    }
+  },
+  "idf_standalone_45970_check": {
+    "cold_test_metrics_N45970": {
+      "HR@10": 0.8922,
+      "NDCG@10": 0.6705,
+      "MRR": 0.6065,
+      "NDCG@10_exact": 0.6704811095736926
+    },
+    "entropy_zero_2_top_weights_N45970": {
+      "Transhumanism": 0.307,
+      "Mod": 0.294,
+      "Villain Protagonist": 0.288,
+      "Vehicular Combat": 0.274,
+      "Level Editor": 0.253,
+      "Moddable": 0.248
+    },
+    "entropy_zero_2_bottom_weights_N45970": {
+      "First-Person": 0.181,
+      "Story Rich": 0.172,
+      "Action": 0.133,
+      "Singleplayer": 0.128
+    }
+  },
+  "runtime_seconds": 450.7
+}

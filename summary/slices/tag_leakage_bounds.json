@@ -1,0 +1,147 @@
+{
+  "full": {
+    "penalty": 0.001,
+    "val_oof_ndcg": 0.7486,
+    "metrics": {
+      "HR@10": 0.8924,
+      "NDCG@10": 0.6711,
+      "MRR": 0.6074,
+      "NDCG@10_exact": 0.6711394443906882
+    },
+    "no_tags_metrics": {
+      "HR@10": 0.796,
+      "NDCG@10": 0.5141,
+      "MRR": 0.437,
+      "NDCG@10_exact": 0.5141111661145787
+    },
+    "newest_metrics": {
+      "HR@10": 0.7958,
+      "NDCG@10": 0.512,
+      "MRR": 0.4343,
+      "NDCG@10_exact": 0.5120259983272097
+    }
+  },
+  "no_reception_9": {
+    "penalty": 0.001,
+    "val_oof_ndcg": 0.7447,
+    "metrics": {
+      "HR@10": 0.8908,
+      "NDCG@10": 0.669,
+      "MRR": 0.6052,
+      "NDCG@10_exact": 0.6690240070997175
+    },
+    "vs_full": {
+      "delta": -0.0021,
+      "ci_low": -0.0038,
+      "ci_high": -0.0005,
+      "delta_exact": -0.0021154372909706195
+    },
+    "vs_no_tags": {
+      "delta": 0.1549,
+      "ci_low": 0.1458,
+      "ci_high": 0.1646,
+      "delta_exact": 0.15491284098513883
+    },
+    "vs_newest": {
+      "delta": 0.157,
+      "ci_low": 0.1479,
+      "ci_high": 0.1668,
+      "delta_exact": 0.1569980087725078
+    }
+  },
+  "kaggle_only_all_5000": {
+    "penalty": 1e-05,
+    "val_oof_ndcg": 0.7203,
+    "metrics": {
+      "HR@10": 0.8602,
+      "NDCG@10": 0.6689,
+      "MRR": 0.6145,
+      "NDCG@10_exact": 0.6688661961190842
+    },
+    "no_rec_metrics": {
+      "HR@10": 0.8606,
+      "NDCG@10": 0.6676,
+      "MRR": 0.6128,
+      "NDCG@10_exact": 0.667566451026492
+    }
+  },
+  "kaggle_only_2249_tagged_answers": {
+    "n_questions": 2249,
+    "full_model_on_slice": {
+      "HR@10": 0.8671,
+      "NDCG@10": 0.634,
+      "MRR": 0.5675,
+      "NDCG@10_exact": 0.6339768428550231
+    },
+    "no_tags_on_slice": {
+      "HR@10": 0.7781,
+      "NDCG@10": 0.4973,
+      "MRR": 0.4212,
+      "NDCG@10_exact": 0.4973026730858276
+    },
+    "newest_on_slice": {
+      "HR@10": 0.7786,
+      "NDCG@10": 0.4969,
+      "MRR": 0.4205,
+      "NDCG@10_exact": 0.49692720005678936
+    },
+    "strict_kaggle_only_model": {
+      "HR@10": 0.6896,
+      "NDCG@10": 0.4111,
+      "MRR": 0.3398,
+      "NDCG@10_exact": 0.4111489126209239
+    },
+    "strict_kaggle_no_reception_model": {
+      "HR@10": 0.6905,
+      "NDCG@10": 0.409,
+      "MRR": 0.3368,
+      "NDCG@10_exact": 0.4090366194346115
+    },
+    "strict_kaggle_vs_no_tags": {
+      "delta": -0.0862,
+      "ci_low": -0.0979,
+      "ci_high": -0.0738,
+      "delta_exact": -0.0861537604649037
+    },
+    "strict_kaggle_vs_newest": {
+      "delta": -0.0858,
+      "ci_low": -0.0979,
+      "ci_high": -0.0733,
+      "delta_exact": -0.08577828743586545
+    },
+    "strict_kaggle_norec_vs_no_tags": {
+      "delta": -0.0883,
+      "ci_low": -0.0997,
+      "ci_high": -0.0764,
+      "delta_exact": -0.08826605365121612
+    },
+    "strict_kaggle_norec_vs_newest": {
+      "delta": -0.0879,
+      "ci_low": -0.0998,
+      "ci_high": -0.0756,
+      "delta_exact": -0.08789058062217786
+    }
+  },
+  "top5_no_reception": {
+    "penalty": 0.0001,
+    "val_oof_ndcg": 0.6885,
+    "metrics": {
+      "HR@10": 0.8736,
+      "NDCG@10": 0.6409,
+      "MRR": 0.5746,
+      "NDCG@10_exact": 0.6409136700757357
+    },
+    "vs_no_tags": {
+      "delta": 0.1268,
+      "ci_low": 0.1182,
+      "ci_high": 0.1355,
+      "delta_exact": 0.126802503961157
+    },
+    "vs_newest": {
+      "delta": 0.1289,
+      "ci_low": 0.1205,
+      "ci_high": 0.1378,
+      "delta_exact": 0.12888767174852597
+    }
+  }
+}
