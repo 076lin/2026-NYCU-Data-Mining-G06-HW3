@@ -1,0 +1,174 @@
+7.5s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s 3 0.00s - to python to disable frozen modules.
+7.5s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.0s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.0s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.0s 7 0.00s - to python to disable frozen modules.
+8.0s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.1s 9 GPU 0: Tesla T4 (UUID: GPU-8324aadd-c4c3-f1f6-1a9e-508cda4f5f7f)
+9.1s 10 GPU 1: Tesla T4 (UUID: GPU-724e6713-000f-b00e-252b-9ef47fb9e7b6)
+10.0s 11 /kaggle/input/datasets/lin076/hw3-lgcn-seeds/hw3-lgcn-seeds/run_seeds_kaggle.py
+10.2s 12 [ 0.00 h] bundle /kaggle/input/datasets/lin076/hw3-lgcn-seeds/hw3-lgcn-seeds; 2 GPU x 2 slots; seeds [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035]
+13.1s 13 [ 0.00 h] 0 of 60 jobs already done, 60 to run
+13.1s 14 [ 0.00 h] start (2026, 'valid', 'L0') on GPU 0
+13.1s 15 [ 0.00 h] start (2026, 'valid', 'S') on GPU 0
+13.1s 16 [ 0.00 h] start (2026, 'valid', 'H') on GPU 1
+13.1s 17 [ 0.00 h] start (2026, 'test', 'L0') on GPU 1
+443.1s 18 [ 0.12 h] done (2026, 'valid', 'S') in 7.2 min (12.3 s/epoch)
+443.1s 19 [ 0.12 h] start (2026, 'test', 'S') on GPU 0
+693.1s 20 [ 0.19 h] done (2026, 'valid', 'L0') in 11.3 min (8.5 s/epoch)
+693.1s 21 [ 0.19 h] start (2026, 'test', 'H') on GPU 0
+723.1s 22 [ 0.20 h] done (2026, 'test', 'L0') in 11.8 min (8.9 s/epoch)
+723.1s 23 [ 0.20 h] start (2027, 'valid', 'L0') on GPU 1
+833.1s 24 [ 0.23 h] done (2026, 'test', 'S') in 6.5 min (11.1 s/epoch)
+833.1s 25 [ 0.23 h] start (2027, 'valid', 'S') on GPU 0
+913.2s 26 [ 0.25 h] done (2026, 'valid', 'H') in 15.0 min (11.3 s/epoch)
+913.2s 27 [ 0.25 h] start (2027, 'valid', 'H') on GPU 1
+1243.2s 28 [ 0.34 h] done (2027, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+1243.2s 29 [ 0.34 h] start (2027, 'test', 'L0') on GPU 0
+1393.1s 30 [ 0.38 h] done (2027, 'valid', 'L0') in 11.2 min (8.4 s/epoch)
+1393.2s 31 [ 0.38 h] start (2027, 'test', 'S') on GPU 1
+1583.2s 32 [ 0.44 h] done (2026, 'test', 'H') in 14.8 min (11.1 s/epoch)
+1583.2s 33 [ 0.44 h] start (2027, 'test', 'H') on GPU 0
+1803.2s 34 [ 0.50 h] done (2027, 'valid', 'H') in 14.8 min (11.1 s/epoch)
+1803.2s 35 [ 0.50 h] done (2027, 'test', 'S') in 6.8 min (11.7 s/epoch)
+1803.2s 36 [ 0.50 h] start (2028, 'valid', 'L0') on GPU 1
+1803.2s 37 [ 0.50 h] start (2028, 'valid', 'S') on GPU 1
+1933.2s 38 [ 0.53 h] done (2027, 'test', 'L0') in 11.5 min (8.6 s/epoch)
+1933.2s 39 [ 0.53 h] start (2028, 'valid', 'H') on GPU 0
+2213.2s 40 [ 0.61 h] done (2028, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+2213.2s 41 [ 0.61 h] start (2028, 'test', 'L0') on GPU 1
+2473.2s 42 [ 0.68 h] done (2028, 'valid', 'L0') in 11.2 min (8.4 s/epoch)
+2473.2s 43 [ 0.68 h] start (2028, 'test', 'S') on GPU 1
+2493.2s 44 [ 0.69 h] done (2027, 'test', 'H') in 15.2 min (11.4 s/epoch)
+2493.2s 45 [ 0.69 h] start (2028, 'test', 'H') on GPU 0
+2833.2s 46 [ 0.78 h] done (2028, 'valid', 'H') in 15.0 min (11.3 s/epoch)
+2833.2s 47 [ 0.78 h] start (2029, 'valid', 'L0') on GPU 0
+2893.3s 48 [ 0.80 h] done (2028, 'test', 'L0') in 11.3 min (8.5 s/epoch)
+2893.3s 49 [ 0.80 h] done (2028, 'test', 'S') in 7.0 min (12.0 s/epoch)
+2893.3s 50 [ 0.80 h] start (2029, 'valid', 'S') on GPU 1
+2893.3s 51 [ 0.80 h] start (2029, 'valid', 'H') on GPU 1
+3303.2s 52 [ 0.91 h] done (2029, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+3303.2s 53 [ 0.91 h] start (2029, 'test', 'L0') on GPU 1
+3393.2s 54 [ 0.94 h] done (2028, 'test', 'H') in 15.0 min (11.3 s/epoch)
+3393.2s 55 [ 0.94 h] start (2029, 'test', 'S') on GPU 0
+3513.3s 56 [ 0.97 h] done (2029, 'valid', 'L0') in 11.3 min (8.5 s/epoch)
+3513.3s 57 [ 0.97 h] start (2029, 'test', 'H') on GPU 0
+3773.2s 58 [ 1.05 h] done (2029, 'valid', 'H') in 14.7 min (11.0 s/epoch)
+3773.2s 59 [ 1.05 h] start (2030, 'valid', 'L0') on GPU 1
+3793.3s 60 [ 1.05 h] done (2029, 'test', 'S') in 6.7 min (11.4 s/epoch)
+3793.3s 61 [ 1.05 h] start (2030, 'valid', 'S') on GPU 0
+3993.3s 62 [ 1.11 h] done (2029, 'test', 'L0') in 11.5 min (8.6 s/epoch)
+3993.3s 63 [ 1.11 h] start (2030, 'valid', 'H') on GPU 1
+4203.3s 64 [ 1.16 h] done (2030, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+4203.3s 65 [ 1.16 h] start (2030, 'test', 'L0') on GPU 0
+4393.3s 66 [ 1.22 h] done (2029, 'test', 'H') in 14.7 min (11.0 s/epoch)
+4393.3s 67 [ 1.22 h] start (2030, 'test', 'S') on GPU 0
+4433.3s 68 [ 1.23 h] done (2030, 'valid', 'L0') in 11.0 min (8.3 s/epoch)
+4433.3s 69 [ 1.23 h] start (2030, 'test', 'H') on GPU 1
+4813.3s 70 [ 1.33 h] done (2030, 'test', 'S') in 7.0 min (12.0 s/epoch)
+4813.3s 71 [ 1.33 h] start (2031, 'valid', 'L0') on GPU 0
+4863.3s 72 [ 1.35 h] done (2030, 'test', 'L0') in 11.0 min (8.3 s/epoch)
+4863.3s 73 [ 1.35 h] start (2031, 'valid', 'S') on GPU 0
+4883.3s 74 [ 1.35 h] done (2030, 'valid', 'H') in 14.8 min (11.1 s/epoch)
+4883.3s 75 [ 1.35 h] start (2031, 'valid', 'H') on GPU 1
+5273.3s 76 [ 1.46 h] done (2031, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+5273.3s 77 [ 1.46 h] start (2031, 'test', 'L0') on GPU 0
+5333.3s 78 [ 1.48 h] done (2030, 'test', 'H') in 15.0 min (11.3 s/epoch)
+5333.3s 79 [ 1.48 h] start (2031, 'test', 'S') on GPU 1
+5473.3s 80 [ 1.52 h] done (2031, 'valid', 'L0') in 11.0 min (8.3 s/epoch)
+5473.3s 81 [ 1.52 h] start (2031, 'test', 'H') on GPU 0
+5743.3s 82 [ 1.59 h] done (2031, 'test', 'S') in 6.8 min (11.7 s/epoch)
+5743.3s 83 [ 1.59 h] start (2032, 'valid', 'L0') on GPU 1
+5763.3s 84 [ 1.60 h] done (2031, 'valid', 'H') in 14.7 min (11.0 s/epoch)
+5763.3s 85 [ 1.60 h] start (2032, 'valid', 'S') on GPU 1
+5953.4s 86 [ 1.65 h] done (2031, 'test', 'L0') in 11.3 min (8.5 s/epoch)
+5953.4s 87 [ 1.65 h] start (2032, 'valid', 'H') on GPU 0
+6173.4s 88 [ 1.71 h] done (2032, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+6173.4s 89 [ 1.71 h] start (2032, 'test', 'L0') on GPU 1
+6383.4s 90 [ 1.77 h] done (2031, 'test', 'H') in 15.2 min (11.4 s/epoch)
+6383.4s 91 [ 1.77 h] start (2032, 'test', 'S') on GPU 0
+6393.4s 92 [ 1.77 h] done (2032, 'valid', 'L0') in 10.8 min (8.1 s/epoch)
+6393.4s 93 [ 1.77 h] start (2032, 'test', 'H') on GPU 1
+6793.4s 94 [ 1.88 h] done (2032, 'test', 'S') in 6.8 min (11.7 s/epoch)
+6793.4s 95 [ 1.88 h] start (2033, 'valid', 'L0') on GPU 0
+6833.4s 96 [ 1.90 h] done (2032, 'valid', 'H') in 14.7 min (11.0 s/epoch)
+6833.4s 97 [ 1.90 h] start (2033, 'valid', 'S') on GPU 0
+6853.4s 98 [ 1.90 h] done (2032, 'test', 'L0') in 11.3 min (8.5 s/epoch)
+6853.4s 99 [ 1.90 h] start (2033, 'valid', 'H') on GPU 1
+7243.4s 100 [ 2.01 h] done (2033, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+7243.4s 101 [ 2.01 h] start (2033, 'test', 'L0') on GPU 0
+7303.4s 102 [ 2.03 h] done (2032, 'test', 'H') in 15.2 min (11.4 s/epoch)
+7303.4s 103 [ 2.03 h] start (2033, 'test', 'S') on GPU 1
+7443.4s 104 [ 2.06 h] done (2033, 'valid', 'L0') in 10.8 min (8.1 s/epoch)
+7443.4s 105 [ 2.06 h] start (2033, 'test', 'H') on GPU 0
+7713.4s 106 [ 2.14 h] done (2033, 'test', 'S') in 6.8 min (11.7 s/epoch)
+7713.4s 107 [ 2.14 h] start (2034, 'valid', 'L0') on GPU 1
+7733.4s 108 [ 2.15 h] done (2033, 'valid', 'H') in 14.7 min (11.0 s/epoch)
+7733.4s 109 [ 2.15 h] start (2034, 'valid', 'S') on GPU 1
+7933.4s 110 [ 2.20 h] done (2033, 'test', 'L0') in 11.5 min (8.6 s/epoch)
+7933.4s 111 [ 2.20 h] start (2034, 'valid', 'H') on GPU 0
+8143.4s 112 [ 2.26 h] done (2034, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+8143.4s 113 [ 2.26 h] start (2034, 'test', 'L0') on GPU 1
+8353.4s 114 [ 2.32 h] done (2033, 'test', 'H') in 15.2 min (11.4 s/epoch)
+8353.4s 115 [ 2.32 h] start (2034, 'test', 'S') on GPU 0
+8363.4s 116 [ 2.32 h] done (2034, 'valid', 'L0') in 10.8 min (8.1 s/epoch)
+8363.4s 117 [ 2.32 h] start (2034, 'test', 'H') on GPU 1
+8763.5s 118 [ 2.43 h] done (2034, 'test', 'S') in 6.8 min (11.7 s/epoch)
+8763.5s 119 [ 2.43 h] start (2035, 'valid', 'L0') on GPU 0
+8813.5s 120 [ 2.45 h] done (2034, 'valid', 'H') in 14.7 min (11.0 s/epoch)
+8813.5s 121 [ 2.45 h] start (2035, 'valid', 'S') on GPU 0
+8823.5s 122 [ 2.45 h] done (2034, 'test', 'L0') in 11.3 min (8.5 s/epoch)
+8823.5s 123 [ 2.45 h] start (2035, 'valid', 'H') on GPU 1
+9223.5s 124 [ 2.56 h] done (2035, 'valid', 'S') in 6.8 min (11.7 s/epoch)
+9223.5s 125 [ 2.56 h] start (2035, 'test', 'L0') on GPU 0
+9263.5s 126 [ 2.57 h] done (2034, 'test', 'H') in 15.0 min (11.3 s/epoch)
+9263.5s 127 [ 2.57 h] start (2035, 'test', 'S') on GPU 1
+9413.5s 128 [ 2.61 h] done (2035, 'valid', 'L0') in 10.8 min (8.1 s/epoch)
+9413.5s 129 [ 2.61 h] start (2035, 'test', 'H') on GPU 0
+9673.5s 130 [ 2.68 h] done (2035, 'test', 'S') in 6.8 min (11.7 s/epoch)
+9693.5s 131 [ 2.69 h] done (2035, 'valid', 'H') in 14.5 min (10.9 s/epoch)
+9913.5s 132 [ 2.75 h] done (2035, 'test', 'L0') in 11.5 min (8.6 s/epoch)
+10113.6s 133 [ 2.81 h] done (2035, 'test', 'H') in 11.7 min (8.8 s/epoch)
+10123.5s 134 [ 2.81 h] finished: 60 of 60 jobs done; failed []; not done []
+10123.6s 135 seed,variant,HR@10,NDCG@10,MRR
+10123.6s 136 2026,L0,0.5447,0.2955,0.2413
+10123.6s 137 2026,S,0.5637,0.3137,0.2571
+10123.6s 138 2026,H,0.5019,0.2624,0.2118
+10123.6s 139 2027,L0,0.5475,0.2945,0.2392
+10123.6s 140 2027,S,0.5653,0.3150,0.2583
+10123.6s 141 2027,H,0.4916,0.2625,0.2157
+10123.6s 142 2028,L0,0.5407,0.2915,0.2379
+10123.6s 143 2028,S,0.5631,0.3152,0.2594
+10123.6s 144 2028,H,0.4882,0.2592,0.2123
+10123.6s 145 2029,L0,0.5459,0.2937,0.2388
+10123.6s 146 2029,S,0.5651,0.3161,0.2598
+10123.6s 147 2029,H,0.4947,0.2601,0.2110
+10123.6s 148 2030,L0,0.5427,0.2913,0.2369
+10123.6s 149 2030,S,0.5648,0.3145,0.2577
+10123.6s 150 2030,H,0.4921,0.2588,0.2103
+10123.6s 151 2031,L0,0.5450,0.2924,0.2374
+10123.6s 152 2031,S,0.5627,0.3132,0.2568
+10123.6s 153 2031,H,0.4917,0.2593,0.2113
+10123.6s 154 2032,L0,0.5432,0.2936,0.2396
+10123.6s 155 2032,S,0.5675,0.3165,0.2595
+10123.6s 156 2032,H,0.4965,0.2607,0.2114
+10123.6s 157 2033,L0,0.5408,0.2917,0.2378
+10123.6s 158 2033,S,0.5622,0.3127,0.2565
+10123.6s 159 2033,H,0.4918,0.2593,0.2113
+10123.6s 160 2034,L0,0.5446,0.2959,0.2420
+10123.6s 161 2034,S,0.5667,0.3163,0.2594
+10123.6s 162 2034,H,0.4963,0.2606,0.2113
+10123.6s 163 2035,L0,0.5469,0.2929,0.2375
+10123.6s 164 2035,S,0.5637,0.3146,0.2583
+10123.6s 165 2035,H,0.4967,0.2608,0.2113
+10123.6s 166 5.1G	/kaggle/working/seeds
+10126.3s 167 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+10126.3s 168 cells[i][c] = re.sub('\\\\\|', '|', cell)
+10126.4s 169 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+10126.4s 170 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+10127.2s 171 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+10127.3s 172 [NbConvertApp] Writing 14111 bytes to __notebook__.ipynb
+10129.7s 173 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+10130.2s 174 [NbConvertApp] Writing 286833 bytes to __results__.html

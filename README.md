@@ -166,7 +166,8 @@ python summary/tag_count_check.py .         # 「候選標籤數」捷徑的來�
 
 2. 在 Kaggle 開 `kaggle/lgcn_seeds.ipynb`，加速器選 **GPU T4 ×2**，掛上第 1 步的 Dataset，按 **Save Version → Save & Run All (Commit)** 讓它在背景跑（關掉瀏覽器也會繼續，上限 12 小時）。notebook 會執行 `kaggle/run_seeds_kaggle.py`：
    - 共 60 個工作：10 個 seed × valid/test × 三個 LightGCN 版本（L0 80 epoch、S 35 epoch、H 80 epoch，lr 1e-2、batch 65,536，沿用 seed 2026 在 valid 上選到的設定）。
-   - 兩張 T4 各同時跑 2 個工作（共 4 個並行），每個 epoch 約 8–11 秒；一個 seed 的 6 個工作合計約 63 分鐘的訓練時間，60 個工作合計約 10.5 小時，4 個並行下牆鐘時間約 2.6 小時（從各工作 log 裡每個 epoch 的秒數加總推算，不含資料載入與評估）。
+   - 兩張 T4 各同時跑 2 個工作（共 4 個並行），每個 epoch 8–12 秒。每個工作含載入與評估的時間：S 6.5–7.2 分鐘、L0 10.8–11.8 分鐘、H 11.7–15.2 分鐘；60 個工作合計 655 分鐘（約 10.9 小時）。
+   - 實際整個 notebook 跑了 **2.81 小時**（10,124 秒），60 個工作全部完成、沒有失敗。完整輸出在 `lightGCN/results_seeds/logs/kaggle_notebook.log`（每個工作的開始／結束時間、在哪張 GPU、花幾分鐘）。
    - 超過 `MAX_HOURS`（預設 11 小時）就不再開新工作；把上一版的輸出加成 Input 再 Commit 一次，會跳過已完成的工作接著跑。
    - 輸出約 5.6 GB（主要是 60 個 87 MB 的 embedding），下載後解壓到 `lightGCN/data_kaggle_out/`。
 
@@ -198,6 +199,7 @@ python seed_summary.py ../../outputs/itemknn_seeds ../results/temporal/metrics.c
 |---|---|
 | `lightGCN/results_seeds/lgcn/seed*/{valid,test}/` | Kaggle 上 LightGCN 的指標與設定（`lgcn_*.json`）、逐題名次（`*_ranks.npy`）。embedding 太大沒放 |
 | `lightGCN/results_seeds/lgcn/lgcn_test_metrics.csv` | 60 個工作中 test 那 30 個的 HR@10／NDCG@10／MRR |
+| `lightGCN/results_seeds/logs/kaggle_notebook.log` | Kaggle notebook 的完整執行紀錄（GPU 型號、工作排程、每個工作的耗時、總時間 2.81 小時） |
 | `lightGCN/results_seeds/logs/kaggle/` | Kaggle 上 60 個工作各自的訓練 log（每個 epoch 的 loss 與秒數、最後的指標） |
 | `lightGCN/results_seeds/seed*/{warm,cold}_{valid,test}/` | 每個 seed 的 LightGBM 結果與逐題名次 |
 | `lightGCN/results_seeds/logs/seed_rerank.log` | 本機 LightGBM 重排的執行紀錄（每個模型完成的時間點） |
