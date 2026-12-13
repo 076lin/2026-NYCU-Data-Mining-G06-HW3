@@ -1,0 +1,49 @@
+2026-12-13 02:14:16,478 Scoring device: CPU
+2026-12-13 02:14:16,478 Sampling training questions from 2021-07-01 through 2022-01-01 (exclusive)
+2026-12-13 02:14:32,942 Built ItemKNN similarities for 512/23096 games
+2026-12-13 02:14:34,317 Built ItemKNN similarities for 4608/23096 games
+2026-12-13 02:14:36,716 Built ItemKNN similarities for 8704/23096 games
+2026-12-13 02:14:37,527 Built ItemKNN similarities for 12800/23096 games
+2026-12-13 02:14:38,173 Built ItemKNN similarities for 16896/23096 games
+2026-12-13 02:14:38,825 Built ItemKNN similarities for 20992/23096 games
+2026-12-13 02:14:41,923 Scoring the official validation questions with train.csv history
+2026-12-13 02:14:50,129 Built ItemKNN similarities for 512/25524 games
+2026-12-13 02:14:51,575 Built ItemKNN similarities for 4608/25524 games
+2026-12-13 02:14:54,355 Built ItemKNN similarities for 8704/25524 games
+2026-12-13 02:14:55,377 Built ItemKNN similarities for 12800/25524 games
+2026-12-13 02:14:56,034 Built ItemKNN similarities for 16896/25524 games
+2026-12-13 02:14:56,677 Built ItemKNN similarities for 20992/25524 games
+2026-12-13 02:14:59,071 Built ItemKNN similarities for 25088/25524 games
+2026-12-13 02:15:01,369 Selecting tree parameters on 10000 official validation questions
+2026-12-13 02:15:12,495 activity_only selected (60, 15), validation NDCG@10=0.215702
+2026-12-13 02:15:19,654 itemknn_all_time selected (60, 15), validation NDCG@10=0.261631
+2026-12-13 02:15:31,703 itemknn_temporal selected (120, 15), validation NDCG@10=0.369085
+2026-12-13 02:15:34,560 Settings frozen. Building additional refit questions from train.csv + valid.csv only
+2026-12-13 02:15:34,562 Sampling training questions from 2022-01-01 through 2022-07-01 (exclusive)
+2026-12-13 02:15:51,119 Built ItemKNN similarities for 512/25524 games
+2026-12-13 02:15:52,444 Built ItemKNN similarities for 4608/25524 games
+2026-12-13 02:15:55,229 Built ItemKNN similarities for 8704/25524 games
+2026-12-13 02:15:56,248 Built ItemKNN similarities for 12800/25524 games
+2026-12-13 02:15:56,931 Built ItemKNN similarities for 16896/25524 games
+2026-12-13 02:15:57,582 Built ItemKNN similarities for 20992/25524 games
+2026-12-13 02:15:59,989 Built ItemKNN similarities for 25088/25524 games
+2026-12-13 02:16:01,559 Refitting the locked models on 20000 training questions
+2026-12-13 02:16:19,443 Refit complete. Opening the official test questions
+2026-12-13 02:16:28,541 Built ItemKNN similarities for 512/27965 games
+2026-12-13 02:16:29,983 Built ItemKNN similarities for 4608/27965 games
+2026-12-13 02:16:32,624 Built ItemKNN similarities for 8704/27965 games
+2026-12-13 02:16:34,334 Built ItemKNN similarities for 12800/27965 games
+2026-12-13 02:16:35,023 Built ItemKNN similarities for 16896/27965 games
+2026-12-13 02:16:35,678 Built ItemKNN similarities for 20992/27965 games
+2026-12-13 02:16:36,359 Built ItemKNN similarities for 25088/27965 games
+       phase                   method  HR@10  NDCG@10      MRR     n  delta_ndcg_vs_itemknn    ci_low   ci_high
+valid_tuning                  itemknn 0.4684 0.255664 0.213714 10000               0.000000  0.000000  0.000000
+valid_tuning            activity_only 0.4166 0.215702 0.179751 10000              -0.039962 -0.048502 -0.031205
+valid_tuning         itemknn_all_time 0.4786 0.261631 0.218659 10000               0.005967  0.002775  0.009343
+valid_tuning         itemknn_temporal 0.6156 0.369085 0.311155 10000               0.113420  0.107109  0.119970
+valid_tuning itemknn_all_time_matched 0.4766 0.257661 0.214278 10000               0.001997 -0.001689  0.005707
+        test                  itemknn 0.4780 0.264087 0.221252 10000               0.000000  0.000000  0.000000
+        test            activity_only 0.4603 0.255350 0.217269 10000              -0.008738 -0.018014  0.001146
+        test         itemknn_all_time 0.4862 0.272257 0.229413 10000               0.008170  0.005244  0.011002
+        test         itemknn_temporal 0.6598 0.405704 0.344416 10000               0.141616  0.134913  0.148347
+        test itemknn_all_time_matched 0.4842 0.269800 0.227032 10000               0.005713  0.002541  0.008882

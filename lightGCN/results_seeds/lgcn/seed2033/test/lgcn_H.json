@@ -1,0 +1,51 @@
+{
+ "HR@10": 0.4918,
+ "NDCG@10": 0.259347921804212,
+ "MRR": 0.21127334299521258,
+ "n": 10000.0,
+ "taste_AUC": 0.6052457030898934,
+ "taste_users": 2138.0,
+ "epoch": 80,
+ "best_epoch": 80,
+ "last": {
+  "epoch": 80,
+  "HR@10": 0.4918,
+  "NDCG@10": 0.259347921804212,
+  "MRR": 0.21127334299521258,
+  "n": 10000.0,
+  "taste_AUC": 0.6052457030898934,
+  "taste_users": 2138.0
+ },
+ "log": [
+  {
+   "epoch": 80,
+   "HR@10": 0.4918,
+   "NDCG@10": 0.259347921804212,
+   "MRR": 0.21127334299521258,
+   "n": 10000.0,
+   "taste_AUC": 0.6052457030898934,
+   "taste_users": 2138.0
+  }
+ ],
+ "config": {
+  "data": "/kaggle/input/datasets/lin076/hw3-lgcn-seeds/hw3-lgcn-seeds/test_data.npz",
+  "cache": "/kaggle/input/datasets/lin076/hw3-lgcn-seeds/hw3-lgcn-seeds/cache",
+  "splits": "/kaggle/input/datasets/lin076/hw3-lgcn-seeds/hw3-lgcn-seeds/splits",
+  "evaldir": "/kaggle/input/datasets/lin076/hw3-lgcn-seeds/hw3-lgcn-seeds",
+  "out": "/kaggle/working/seeds/seed2033/test",
+  "model": "lgcn",
+  "variant": "H",
+  "dim": 64,
+  "layers": 3,
+  "epochs": 80,
+  "bs": 65536,
+  "lr": 0.01,
+  "reg": 0.0001,
+  "hard_rep": 2,
+  "seed": 2033,
+  "eval_every": 1000,
+  "stage": "test",
+  "save_emb": true,
+  "tag": ""
+ }
+}

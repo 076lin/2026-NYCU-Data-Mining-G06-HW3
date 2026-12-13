@@ -1,0 +1,40 @@
+device: cuda
+/kaggle/input/datasets/lin076/hw3-lgcn-seeds/hw3-lgcn-seeds/train_eval.py:107: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  A = A.to_sparse_csr().to(dev) if dev.type == "cuda" else A.to(dev)   # CSR is much faster on CUDA
+lgcn_S ep1 loss 0.4074 pairs 4,528,973 11s
+lgcn_S ep2 loss 0.2435 pairs 4,528,973 11s
+lgcn_S ep3 loss 0.1878 pairs 4,528,973 11s
+lgcn_S ep4 loss 0.1602 pairs 4,528,973 11s
+lgcn_S ep5 loss 0.1425 pairs 4,528,973 11s
+lgcn_S ep6 loss 0.1285 pairs 4,528,973 11s
+lgcn_S ep7 loss 0.1172 pairs 4,528,973 11s
+lgcn_S ep8 loss 0.1068 pairs 4,528,973 11s
+lgcn_S ep9 loss 0.0982 pairs 4,528,973 11s
+lgcn_S ep10 loss 0.0907 pairs 4,528,973 11s
+lgcn_S ep11 loss 0.0843 pairs 4,528,973 11s
+lgcn_S ep12 loss 0.0792 pairs 4,528,973 11s
+lgcn_S ep13 loss 0.0747 pairs 4,528,973 11s
+lgcn_S ep14 loss 0.0708 pairs 4,528,973 11s
+lgcn_S ep15 loss 0.0675 pairs 4,528,973 11s
+lgcn_S ep16 loss 0.0641 pairs 4,528,973 11s
+lgcn_S ep17 loss 0.0616 pairs 4,528,973 11s
+lgcn_S ep18 loss 0.0591 pairs 4,528,973 11s
+lgcn_S ep19 loss 0.0572 pairs 4,528,973 11s
+lgcn_S ep20 loss 0.0552 pairs 4,528,973 11s
+lgcn_S ep21 loss 0.0537 pairs 4,528,973 11s
+lgcn_S ep22 loss 0.0521 pairs 4,528,973 11s
+lgcn_S ep23 loss 0.0508 pairs 4,528,973 11s
+lgcn_S ep24 loss 0.0495 pairs 4,528,973 11s
+lgcn_S ep25 loss 0.0481 pairs 4,528,973 11s
+lgcn_S ep26 loss 0.0474 pairs 4,528,973 11s
+lgcn_S ep27 loss 0.0463 pairs 4,528,973 11s
+lgcn_S ep28 loss 0.0455 pairs 4,528,973 11s
+lgcn_S ep29 loss 0.0446 pairs 4,528,973 11s
+lgcn_S ep30 loss 0.0439 pairs 4,528,973 11s
+lgcn_S ep31 loss 0.0431 pairs 4,528,973 11s
+lgcn_S ep32 loss 0.0425 pairs 4,528,973 11s
+lgcn_S ep33 loss 0.0418 pairs 4,528,973 11s
+lgcn_S ep34 loss 0.0414 pairs 4,528,973 11s
+lgcn_S ep35 loss 0.0406 pairs 4,528,973 11s | HR@10=0.5724 NDCG@10=0.3228 MRR=0.2657 taste_AUC=0.6048 taste_users=2335.0000
+lgcn_S {"HR@10": 0.5724, "NDCG@10": 0.3228, "MRR": 0.2657, "n": 10000.0, "taste_AUC": 0.6048, "taste_users": 2335.0}
+saved /kaggle/working/seeds/seed2031/valid/lgcn_S_emb.npz

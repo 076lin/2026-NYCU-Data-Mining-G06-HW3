@@ -1,0 +1,16 @@
+{
+  "device": "CPU",
+  "all_final_tree_fits_seconds": 18.058366400000523,
+  "test_shared": {
+    "activity_seconds": 6.319265500002075,
+    "assemble_seconds": 0.3254109000044991,
+    "cf_build_seconds": 14.252875300000596,
+    "cf_score_seconds": 0.2899717999971472
+  },
+  "test_additional_tree_scoring_and_answer_rank_seconds": {
+    "activity_only": 0.49342579999938607,
+    "itemknn_all_time": 0.47389400000247406,
+    "itemknn_temporal": 1.0445335000040359,
+    "itemknn_all_time_matched": 0.8394450999985565
+  }
+}

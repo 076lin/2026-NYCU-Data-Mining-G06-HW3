@@ -114,7 +114,7 @@ def run(args):
     train_paths = [splits / "train.csv"]
     train_questions = output / "train_questions_2021_h2.csv"
     train_counts = make_training_questions(
-        train_paths, game_ids, TRAIN_CUTOFF, VALID_CUTOFF, SEED, train_questions,
+        train_paths, game_ids, TRAIN_CUTOFF, VALID_CUTOFF, args.seed, train_questions,
     )
     train = load_questions(train_questions, game_ids, None)
     train_x = score_history(game_ids, train, train_paths, TRAIN_CUTOFF, device, filter_history=True)
@@ -157,7 +157,7 @@ def run(args):
         "initial_fit": {
             "source": ["train.csv"], "history_cutoff": str(TRAIN_CUTOFF), "label_end": str(VALID_CUTOFF),
             "history_reviews": train_counts[0], "target_reviews": train_counts[1],
-            "eligible_users": train_counts[2], "questions": len(train[2]), "seed": SEED,
+            "eligible_users": train_counts[2], "questions": len(train[2]), "seed": args.seed,
         },
         "tuning": {"questions_file": "valid_questions.csv", "questions": len(valid[2])},
         "iterations_and_leaves": selected,
@@ -175,7 +175,7 @@ def run(args):
     refit_paths = [*train_paths, splits / "valid.csv"]
     refit_questions = output / "refit_questions_2022_h1.csv"
     refit_counts = make_training_questions(
-        refit_paths, game_ids, VALID_CUTOFF, TEST_CUTOFF, SEED + 1, refit_questions,
+        refit_paths, game_ids, VALID_CUTOFF, TEST_CUTOFF, args.seed + 1, refit_questions,
     )
     refit = load_questions(refit_questions, game_ids, None)
     refit_x = score_history(game_ids, refit, train_paths, VALID_CUTOFF, device)
@@ -213,7 +213,7 @@ def run(args):
     (output / "refit_data.json").write_text(json.dumps({
         "additional_history_reviews": refit_counts[0], "additional_target_reviews": refit_counts[1],
         "additional_eligible_users": refit_counts[2], "additional_questions": len(refit[2]),
-        "total_fit_questions": len(fit_answers), "seed": SEED + 1,
+        "total_fit_questions": len(fit_answers), "seed": args.seed + 1,
     }, indent=2) + "\n")
     (output / "test_timing.json").write_text(json.dumps({
         "device": device_name, "all_final_tree_fits_seconds": final_fit_seconds,
@@ -230,6 +230,9 @@ if __name__ == "__main__":
     parser.add_argument("--eda-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--seed", type=int, default=SEED,
+                        help="samples the training questions (seed) and the refit questions (seed + 1); "
+                             "the trees themselves are deterministic (no subsampling, no early stopping)")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     with torch.inference_mode():
         run(parser.parse_args())

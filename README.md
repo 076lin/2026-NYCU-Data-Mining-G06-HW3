@@ -21,6 +21,8 @@
 
 各組完整數字與 CI：`lightGCN/MODEL_RESULTS.md`、`steam_hw3_eda_new/README.md`、`logistic_warm/logistic_warm/README.md`、`logistic_cold/logistic_cold/README.md`，總整理在 `summary/成果整理.md`。
 
+有訓練隨機性的方法（LightGCN、HGB、LightGBM）另外用 10 個 seed（2026–2035）重訓，NDCG@10 的標準差都只有 0.001–0.002，見下面的[第 7 步](#7-多種子重訓10-個-seed)。
+
 ## 資料夾
 
 | 資料夾 | 內容 |
@@ -131,9 +133,82 @@ python summary/cases.py .                   # 案例 → summary/slices/cases.tx
 python summary/tag_count_check.py .         # 「候選標籤數」捷徑的來源檢查
 ```
 
+### 7. 多種子重訓（10 個 seed）
+
+報告 Table 3 的 ± 是下面這組重訓的標準差（樣本標準差）。考題和候選固定用 seed 2026 出的那一份，只換訓練時的 seed，所以量到的是訓練隨機性；表裡的主數字仍是原本 seed 2026 那次。Logistic（C 組）和 ItemKNN 的結果不受 seed 影響，沒有重跑。
+
+**結果（test NDCG@10，10 個 seed）**
+
+| 方法 | 平均 ± 標準差 | 範圍 | 原本 seed 2026 |
+|---|---:|---:|---:|
+| LightGCN（報告用的 S 版本） | 0.315 ± 0.001 | 0.313–0.316 | 0.315 |
+| B｜HGB（ItemKNN＋近期熱度） | 0.407 ± 0.002 | 0.403–0.410 | 0.4075 |
+| A｜LightGBM（warm，互動特徵） | 0.473 ± 0.001 | 0.471–0.475 | 0.475 |
+| A｜LightGBM + 標籤（cold，不含上架天數） | 0.188 ± 0.001 | 0.186–0.190 | 0.188 |
+| A｜LightGBM + 上架天數（cold） | 0.517 ± 0.001 | 0.515–0.520 | 0.519 |
+| A｜LightGBM + 上架天數 + 標籤（cold） | 0.593 ± 0.001 | 0.591–0.594 | 0.594 |
+
+完整表格（含 HR@10、LightGCN L0/H、消融）：`lightGCN/results_seeds/seed_summary.md`、`steam_hw3_eda_new/results/temporal_seeds/seed_summary.md`；每個 seed 一列的原始數字在同資料夾的 `seed_runs.csv`。
+
+重訓的平均和原本的數字差 0.002 以內，這是換機器（不同 CPU／GPU、套件版本）造成的數值差。例如 HGB 的 seed 2026 用同一份訓練題（內容逐列相同）在這台電腦重跑得到 0.404，原本是 0.4075。所以同一組比較的 10 個 seed 都要在同一台機器上跑。
+
+**A 組：LightGCN 在 Kaggle 上訓練，LightGBM 在本機重排**
+
+1. 本機準備 Kaggle 要用的資料包（122 MB：過濾後的評論快取、`valid/test_data.npz`、考題、訓練程式），上傳成 Kaggle Dataset：
+
+   ```bash
+   cd lightGCN
+   python src/filter_cache.py ../eda data_new/cache
+   python src/prep_valid.py data_new/cache ../eda/splits data_new/valid_data.npz 300000 valid
+   python src/prep_valid.py data_new/cache ../eda/splits data_new/test_data.npz 300000 test
+   python src/make_kaggle_bundle.py ../eda data_new data_kaggle/hw3-lgcn-seeds
+   ```
+
+2. 在 Kaggle 開 `kaggle/lgcn_seeds.ipynb`，加速器選 **GPU T4 ×2**，掛上第 1 步的 Dataset，按 **Save Version → Save & Run All (Commit)** 讓它在背景跑（關掉瀏覽器也會繼續，上限 12 小時）。notebook 會執行 `kaggle/run_seeds_kaggle.py`：
+   - 共 60 個工作：10 個 seed × valid/test × 三個 LightGCN 版本（L0 80 epoch、S 35 epoch、H 80 epoch，lr 1e-2、batch 65,536，沿用 seed 2026 在 valid 上選到的設定）。
+   - 兩張 T4 各同時跑 2 個工作（共 4 個並行），每個 epoch 約 8–11 秒；一個 seed 的 6 個工作合計約 63 分鐘的訓練時間，60 個工作合計約 10.5 小時，4 個並行下牆鐘時間約 2.6 小時（從各工作 log 裡每個 epoch 的秒數加總推算，不含資料載入與評估）。
+   - 超過 `MAX_HOURS`（預設 11 小時）就不再開新工作；把上一版的輸出加成 Input 再 Commit 一次，會跳過已完成的工作接著跑。
+   - 輸出約 5.6 GB（主要是 60 個 87 MB 的 embedding），下載後解壓到 `lightGCN/data_kaggle_out/`。
+
+3. 本機（CPU）跑 LightGBM 重排並彙整：
+
+   ```bash
+   python src/seed_rerank.py --emb_root data_kaggle_out/seeds --feat features_seeds --res results_seeds
+   python src/seed_summary.py --emb_root data_kaggle_out/seeds --res results_seeds
+   ```
+
+   `features_seeds/*_noemb.parquet`（和 seed 無關的特徵）要先用 `rerank_features.py`（不加 `--emb`）和 `cold_features.py --K 3` 建好，指令寫在 `src/seed_summary.py` 開頭。`seed_rerank.py` 對每個 seed 補上該 seed 的 embedding 特徵，再用同一個 seed 重跑 5 個 LightGBM 模型（warm：final、final_no_pop；cold：cold_final、cold_no_tag、cold_no_age）。10 個 seed 在 Ryzen 7 9700X 上共 19.3 分鐘。
+
+**B 組：HGB 全部在本機（CPU）**
+
+```bash
+cd steam_hw3_eda_new/steam_itemknn
+for s in $(seq 2026 2035); do
+  python train_reranker.py --eda-dir ../../eda --output-dir ../../outputs/itemknn_seeds/seed$s --device cpu --seed $s \
+    > ../../outputs/itemknn_seeds/seed$s.log 2>&1
+done
+python seed_summary.py ../../outputs/itemknn_seeds ../results/temporal/metrics.csv
+```
+
+`--seed` 只影響訓練題的抽樣（2021 下半年用 seed、2022 上半年 refit 用 seed+1）；樹本身沒有隨機性（不抽樣、不 early stopping）。不加 `--seed` 時預設 2026，和原本的指令相同。10 個 seed 在同一台 CPU 上共約 26 分鐘（每個約 2.6 分鐘）。
+
+**repo 裡附的結果與執行紀錄**
+
+| 路徑 | 內容 |
+|---|---|
+| `lightGCN/results_seeds/lgcn/seed*/{valid,test}/` | Kaggle 上 LightGCN 的指標與設定（`lgcn_*.json`）、逐題名次（`*_ranks.npy`）。embedding 太大沒放 |
+| `lightGCN/results_seeds/lgcn/lgcn_test_metrics.csv` | 60 個工作中 test 那 30 個的 HR@10／NDCG@10／MRR |
+| `lightGCN/results_seeds/logs/kaggle/` | Kaggle 上 60 個工作各自的訓練 log（每個 epoch 的 loss 與秒數、最後的指標） |
+| `lightGCN/results_seeds/seed*/{warm,cold}_{valid,test}/` | 每個 seed 的 LightGBM 結果與逐題名次 |
+| `lightGCN/results_seeds/logs/seed_rerank.log` | 本機 LightGBM 重排的執行紀錄（每個模型完成的時間點） |
+| `steam_hw3_eda_new/results/temporal_seeds/seed*/` | 每個 seed 的 HGB 指標、選到的樹設定、調參表、逐題名次（抽樣出的訓練題可用 `--seed` 重新產生，沒放） |
+| `steam_hw3_eda_new/results/temporal_seeds/logs/` | 每個 seed 的 HGB 執行 log（含時間戳） |
+
+不重跑也能從附的結果重做彙整表：`python src/seed_summary.py --emb_root results_seeds/lgcn --res results_seeds`（在 `lightGCN/`）、`python seed_summary.py ../results/temporal_seeds ../results/temporal/metrics.csv`（在 `steam_hw3_eda_new/steam_itemknn/`）。
+
 ## 已知限制
 
 - `hours` 是資料抓取時的累計遊玩時數，含未來資訊，所有方法都沒有用。
 - SteamSpy 標籤是 2026 年的快照，對 2022 年的測試期是輕微的未來資訊。
 - cold 考題裡「候選有幾個標籤」本身就能預測答案（主要因為候選抽到很多舊的冷門遊戲和沒濾掉的 DLC）；DLC 過濾只看標題關鍵字。
-- 所有實驗都只用一個隨機種子（2026）。
+- 考題只抽一次（seed 2026）。訓練隨機性用 10 個 seed 量過（第 7 步），但換一批考題的變動沒有量，CI 只反映同一批考題內的抽樣誤差。

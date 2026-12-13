@@ -1,0 +1,53 @@
+{
+  "selection_metric": "NDCG@10",
+  "initial_fit": {
+    "source": [
+      "train.csv"
+    ],
+    "history_cutoff": "2021-07-01",
+    "label_end": "2022-01-01",
+    "history_reviews": 26021736,
+    "target_reviews": 4730196,
+    "eligible_users": 145832,
+    "questions": 10000,
+    "seed": 2030
+  },
+  "tuning": {
+    "questions_file": "valid_questions.csv",
+    "questions": 10000
+  },
+  "iterations_and_leaves": {
+    "activity_only": [
+      60,
+      15
+    ],
+    "itemknn_all_time": [
+      60,
+      15
+    ],
+    "itemknn_temporal": [
+      120,
+      15
+    ],
+    "itemknn_all_time_matched": [
+      120,
+      15
+    ]
+  },
+  "matched_ablation": {
+    "method": "itemknn_all_time_matched",
+    "same_tree_settings_as": "itemknn_temporal"
+  },
+  "refit": {
+    "sources": [
+      "train.csv",
+      "valid.csv"
+    ],
+    "extra_label_start": "2022-01-01",
+    "extra_label_end": "2022-07-01"
+  },
+  "test": {
+    "questions_file": "test_questions.csv",
+    "feature_cutoff": "2022-07-01"
+  }
+}
