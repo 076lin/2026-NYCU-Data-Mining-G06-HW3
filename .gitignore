@@ -21,6 +21,7 @@ outputs/
 # ---- local / internal files ----
 WORKLOG.md
 2026 NYCU Data Mining HW3.pptx.pdf
+HW3_G06.zip
 task_definition_data/
 eda/report/main_backup_*.tex
 eda/report/main_before_trim_*.tex
@@ -34,4 +35,4 @@ __pycache__/
 eda/report/*
 !eda/report/G06_HW3_report.pdf
 !eda/report/G06_HW3_report_anonymous.pdf
-!eda/report/G06_HW3_presentation.pdf
+!eda/report/G06_HW3_presentation.pptx

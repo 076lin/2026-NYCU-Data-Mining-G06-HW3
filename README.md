@@ -7,7 +7,7 @@
 - 指標：HR@10、NDCG@10、MRR；兩個方法的差距用配對 bootstrap（1,000 次）算 95% CI
 
 - 報告：[`eda/report/G06_HW3_report.pdf`](eda/report/G06_HW3_report.pdf)（匿名版：[`G06_HW3_report_anonymous.pdf`](eda/report/G06_HW3_report_anonymous.pdf)）
-- 簡報：[`eda/report/G06_HW3_presentation.pdf`](eda/report/G06_HW3_presentation.pdf)（2026-12-15 課堂報告用）
+- 簡報：[`eda/report/G06_HW3_presentation.pptx`](eda/report/G06_HW3_presentation.pptx)（2026-12-15 課堂報告用）
 
 ## 主要結果（test，NDCG@10）
 
