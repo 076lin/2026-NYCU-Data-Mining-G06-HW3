@@ -8,6 +8,7 @@
 
 - 報告：[`eda/report/G06_HW3_report.pdf`](eda/report/G06_HW3_report.pdf)（匿名版：[`G06_HW3_report_anonymous.pdf`](eda/report/G06_HW3_report_anonymous.pdf)）
 - 簡報：[`eda/report/G06_HW3_presentation.pptx`](eda/report/G06_HW3_presentation.pptx)（2026-12-15 課堂報告用）
+- Kaggle notebook（LightGCN 10 個 seed 重訓，含完整執行紀錄與輸出）：<https://www.kaggle.com/code/lin076/notebook5b923aa156>
 
 ## 主要結果（test，NDCG@10）
 
@@ -176,7 +177,7 @@ python summary/warm_tag_ablation.py         # warm：Ours vs. 不用標籤、IDF
 2. 在 Kaggle 開 `kaggle/lgcn_seeds.ipynb`，加速器選 **GPU T4 ×2**，掛上第 1 步的 Dataset，按 **Save Version → Save & Run All (Commit)** 讓它在背景跑（關掉瀏覽器也會繼續，上限 12 小時）。notebook 會執行 `kaggle/run_seeds_kaggle.py`：
    - 共 60 個工作：10 個 seed × valid/test × 三個 LightGCN 版本（L0 80 epoch、S 35 epoch、H 80 epoch，lr 1e-2、batch 65,536，沿用 seed 2026 在 valid 上選到的設定）。
    - 兩張 T4 各同時跑 2 個工作（共 4 個並行），每個 epoch 8–12 秒。每個工作含載入與評估的時間：S 6.5–7.2 分鐘、L0 10.8–11.8 分鐘、H 11.7–15.2 分鐘；60 個工作合計 655 分鐘（約 10.9 小時）。
-   - 實際整個 notebook 跑了 **2.81 小時**（10,124 秒），60 個工作全部完成、沒有失敗。完整輸出在 `lightGCN/results_seeds/logs/kaggle_notebook.log`（每個工作的開始／結束時間、在哪張 GPU、花幾分鐘）。
+   - 實際整個 notebook 跑了 **2.81 小時**（10,124 秒），60 個工作全部完成、沒有失敗。完整輸出在 `lightGCN/results_seeds/logs/kaggle_notebook.log`（每個工作的開始／結束時間、在哪張 GPU、花幾分鐘）。Kaggle 上的原始執行版本（每個 cell 的輸出與執行時間）：<https://www.kaggle.com/code/lin076/notebook5b923aa156>。
    - 超過 `MAX_HOURS`（預設 11 小時）就不再開新工作；把上一版的輸出加成 Input 再 Commit 一次，會跳過已完成的工作接著跑。
    - 輸出約 5.6 GB（主要是 60 個 87 MB 的 embedding），下載後解壓到 `lightGCN/data_kaggle_out/`。
 
